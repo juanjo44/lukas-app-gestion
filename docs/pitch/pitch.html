@@ -117,11 +117,66 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
 .mv { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
 .mv h3 { font-size: 30px; color: var(--verde); margin-bottom: 10px; }
 .mv p { font-size: 32px; font-weight: 600; font-stretch: 105%; }
+
+/* producto */
+.prod { display: grid; grid-template-columns: 860px 1fr; gap: 70px; align-items: start; }
+.prod img { width: 860px; display: block; background: #fff; border: 2px solid var(--tinta); box-shadow: 10px 10px 0 var(--tinta); }
+.facts div { border-top: 3px solid var(--tinta); padding: 16px 0 26px; font-size: 28px; line-height: 1.3; }
+.facts b { display: block; font-size: 84px; font-weight: 800; font-stretch: 118%; letter-spacing: -2px; line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+
+/* mercado */
+.mkt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; align-items: end; }
+.mkt .c { background: var(--sup); border: 2px solid var(--tinta); padding: 30px 34px; font-size: 28px; line-height: 1.3; }
+.mkt .c b { display: block; font-size: 104px; font-weight: 800; font-stretch: 118%; letter-spacing: -3px; line-height: 1; margin-bottom: 16px; font-variant-numeric: tabular-nums; }
+.mkt .c1 { min-height: 360px; } .mkt .c2 { min-height: 320px; border-color: var(--verde); box-shadow: 10px 10px 0 var(--verde); } .mkt .c3 { min-height: 280px; }
+.mkt .c .k { display: block; font-size: 24px; font-weight: 700; color: var(--verde); margin-top: 14px; }
+
+/* planes de 4 */
+.plans.four { grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.plans.four .plan { padding: 30px 28px; }
+.plans.four .price { font-size: 60px; }
+.plans.four p { font-size: 25px; }
+.nums.tight { margin-top: 64px; }
+.nums.mk div { max-width: 640px; }
+.nums.mk b { white-space: nowrap; }
+
+/* fases */
+.fases { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.fase { border-top: 6px solid var(--tinta2); padding-top: 18px; }
+.fase .t { font-size: 24px; color: var(--tinta2); font-weight: 600; }
+.fase h3 { font-size: 42px; font-stretch: 112%; font-weight: 800; margin: 6px 0 12px; line-height: 1.05; }
+.fase p { font-size: 25px; }
+.fase .meta { margin-top: 18px; font-size: 27px; font-weight: 700; line-height: 1.25; }
+.fase.hit { border-top-color: var(--verde); }
+.fase.hit .meta { color: var(--verde); }
+.esc { margin-top: 74px; }
+.esc .cap { font-size: 26px; color: var(--tinta2); margin-bottom: 18px; }
+.esc .row { display: grid; grid-template-columns: 190px 1fr; align-items: center; gap: 24px; margin-bottom: 16px; font-size: 27px; font-weight: 600; }
+.esc .b { height: 66px; background: var(--verde); color: #fff; display: flex; align-items: center; padding-left: 22px; font-weight: 800; font-stretch: 112%; font-size: 34px; font-variant-numeric: tabular-nums; }
+
+/* estado y pedido */
+.cols.ask li { font-size: 30px; }
+.cols.ask h3 { font-size: 38px; }
+.cols.ask .pide { background: var(--sup); border: 2px solid var(--verde); box-shadow: 10px 10px 0 var(--verde); padding: 30px 36px 24px; }
+
+/* anexo */
+.divider h2 { font-size: 110px; margin-top: 90px; }
+.idx li { font-size: 34px; line-height: 1.5; list-style: none; }
+.idx li b { display: inline-block; width: 90px; color: var(--verde); }
+
+/* tablas */
+.two { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: start; }
+.tb { width: 100%; border-collapse: collapse; font-size: 23px; background: var(--sup); border: 2px solid var(--tinta); font-variant-numeric: tabular-nums; }
+.tb th, .tb td { padding: 11px 16px; border-bottom: 1px solid var(--grid2); text-align: left; vertical-align: top; line-height: 1.25; }
+.tb th { background: #E6EFE8; font-weight: 700; }
+.tb td.r, .tb th.r { text-align: right; white-space: nowrap; }
+.tb tr.fuerte td { font-weight: 800; }
+.tcap { font-size: 30px; font-weight: 800; font-stretch: 112%; margin-bottom: 14px; }
 </style>
 </head>
 <body>
 
-<!-- 1 -->
+<!-- 1 · portada -->
 <section class="s cover">
   <div class="n">1</div>
   <h1>Lukas</h1>
@@ -136,35 +191,141 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
   <div class="who"><b>Juan José Betancourt Osorio</b><br>Gestión de Proyecto en IA y Ciencia de Datos · Maestría en IA y Ciencia de Datos · UAO</div>
 </section>
 
-<!-- 2 -->
+<!-- 2 · problema -->
 <section class="s">
   <div class="n">2</div>
   <h2>Pagamos cuotas sin saber cuánto debemos</h2>
   <div class="stats">
-    <div class="stat"><div class="big">8,5 M</div><div class="lbl">personas en Colombia tienen al menos una tarjeta de crédito</div></div>
+    <div class="stat"><div class="big">7,6 M</div><div class="lbl">personas tienen saldo en su tarjeta de crédito, con 1,9 tarjetas en promedio</div></div>
     <div class="stat"><div class="big debt">27,4&nbsp;%</div><div class="lbl">del ingreso de los hogares se va en cuotas de crédito</div></div>
     <div class="stat"><div class="big">28,34&nbsp;%</div><div class="lbl">E.A. es la tasa de usura: las tarjetas cobran cerca de ese tope</div></div>
   </div>
   <p class="quote">Cada banco muestra su cuota del mes. Nadie te muestra la deuda total, cuánto pagas de intereses ni <span class="mark">en qué orden pagar para salir antes</span>.</p>
-  <div class="foot"><span>Fuentes: Superfinanciera (2026), Banco de la República vía La República (2026), tasa de usura de noviembre de 2026 (Superfinanciera, Resolución 1707)</span><span>Lukas</span></div>
+  <div class="foot"><span>Fuentes: TransUnion (2.º trimestre de 2026), Banco de la República vía La República (2026), Superfinanciera (usura de noviembre de 2026)</span><span>Lukas</span></div>
 </section>
 
-<!-- 3 -->
+<!-- 3 · solución -->
 <section class="s">
   <div class="n">3</div>
   <h2>Un cuadre completo en 5 minutos, sin claves del banco</h2>
   <div class="steps">
-    <div class="step"><div class="k">1 · Importa</div><h3>Subes el extracto de tu banco</h3><p>El CSV que descargas del portal, con fecha, descripción y valor. No pedimos usuario ni contraseña.</p></div>
-    <div class="step ai"><div class="k">2 · La IA ordena</div><h3>Cada movimiento queda categorizado</h3><p>Reglas de comercios colombianos y un modelo de machine learning asignan la categoría. Tus correcciones lo entrenan.</p></div>
+    <div class="step"><div class="k">1 · Importa</div><h3>Subes el extracto de tu banco</h3><p>El archivo que descargas del portal. No pedimos usuario ni contraseña.</p></div>
+    <div class="step ai"><div class="k">2 · La IA ordena</div><h3>Cada movimiento queda en su lugar</h3><p>Reconoce el Éxito, el 4x1000 y tus cuotas, y aprende de tus correcciones.</p></div>
     <div class="step"><div class="k">3 · Decides</div><h3>Ves tu patrimonio y tu plan de deudas</h3><p>Cuánto tienes menos cuánto debes, y en qué orden pagar para ahorrar intereses.</p></div>
   </div>
   <p class="vs">Las apps de los bancos ven un solo banco. Las de gastos anotan, pero no entienden cortes, cuotas ni intereses. Lukas entra por <span class="mark">la deuda</span>.</p>
   <div class="foot"><span>Solución</span><span>Lukas</span></div>
 </section>
 
-<!-- 4 -->
+<!-- 4 · producto -->
 <section class="s">
   <div class="n">4</div>
+  <h2>Andrea sale de deudas<br>un año antes</h2>
+  <div class="prod">
+    <img src="img/plan_deudas.png" alt="Pantalla de deudas y plan de pago de Lukas">
+    <div class="facts">
+      <div><b>16 meses</b>en vez de 28 pagando solo los mínimos</div>
+      <div><b class="green">$ 826.665</b>menos en intereses</div>
+      <div><b>5 min</b>desde que sube el extracto, sin claves del banco</div>
+    </div>
+  </div>
+  <div class="foot"><span>Pantalla real de la app · Andrea es una persona de ejemplo: dos tarjetas y un crédito por $ 14,7 M, pagando $ 1.070.000 al mes</span><span>Lukas</span></div>
+</section>
+
+<!-- 5 · mercado -->
+<section class="s">
+  <div class="n">5</div>
+  <h2>Millones pagan<br>intereses cada mes</h2>
+  <div class="mkt">
+    <div class="c c1"><b>13,4 M</b>personas tienen saldo en algún crédito</div>
+    <div class="c c2"><b class="green">7,6 M</b>tienen saldo en tarjeta de crédito<span class="k">Nuestro primer cliente</span></div>
+    <div class="c c3"><b>1,3 M</b>asociados a 1.500 fondos de empleados<span class="k">El canal de empresas</span></div>
+  </div>
+  <div class="nums tight mk">
+    <div><b>$ 980.000 M</b>al año si cada persona con saldo en tarjeta pagara el plan anual</div>
+    <div><b><span class="mark">1.500</span></b>suscriptores es la meta a 2 años: el 0,02 % de ese mercado</div>
+  </div>
+  <div class="foot"><span>Fuentes: TransUnion (2.º trimestre de 2026), Analfe vía Portafolio · cliente ideal: profesional de 25 a 40 años con dos o más tarjetas o créditos</span><span>Lukas</span></div>
+</section>
+
+<!-- 6 · modelo de negocio -->
+<section class="s">
+  <div class="n">6</div>
+  <h2>Gana con suscripciones, no con tus datos</h2>
+  <div class="plans four">
+    <div class="plan"><div class="p">Gratis</div><div class="price">$ 0</div><div class="per">para siempre</div><p>Deuda total, intereses del mes y cuánto tardas pagando solo mínimos.</p></div>
+    <div class="plan pro"><div class="p green">Premium</div><div class="price">$ 14.900</div><div class="per">al mes · $ 129.000 al año</div><p>El plan para salir de deudas, importaciones ilimitadas y avisos.</p></div>
+    <div class="plan"><div class="p">Fundador</div><div class="price">$ 99.000</div><div class="per">al año · 100 cupos en preventa</div><p>Todo Premium, con el precio congelado.</p></div>
+    <div class="plan"><div class="p">Empresas</div><div class="price">$ 5.000</div><div class="per">por usuario activo al mes</div><p>Premium para trabajadores y asociados de fondos de empleados.</p></div>
+  </div>
+  <div class="nums tight">
+    <div><b>6&nbsp;%</b>Premium cuesta menos que eso de los intereses que Andrea paga cada mes</div>
+    <div><b class="green">3,5×</b>lo que cuesta Premium es lo que Andrea se ahorra en 16 meses</div>
+    <div><b>0</b>publicidad, venta de datos o comisiones por créditos</div>
+  </div>
+  <div class="foot"><span>Precios propuestos para validar, más IVA en empresas · referencia: Bolsio cobra $ 15.000 al mes en Colombia</span><span>Lukas</span></div>
+</section>
+
+<!-- 7 · plan de monetización -->
+<section class="s">
+  <div class="n">7</div>
+  <h2>Cómo llega a ser rentable</h2>
+  <div class="fases">
+    <div class="fase"><div class="t">1 · dic 2026 – ene 2027</div><h3>Preventa</h3><p>Plan fundador por link de pago.</p><div class="meta">10 preventas y 100 personas en lista de espera</div></div>
+    <div class="fase hit"><div class="t">2 · 2027</div><h3>Suscripción</h3><p>Gratis y Premium con cobro mensual.</p><div class="meta">157 suscriptores: cubre los costos</div></div>
+    <div class="fase"><div class="t">3 · 2.º semestre de 2027</div><h3>Empresas</h3><p>Fondos de empleados, con piloto gratis de 3 meses.</p><div class="meta">2 pilotos convertidos en contrato</div></div>
+    <div class="fase"><div class="t">4 · 2028</div><h3>Escala</h3><p>Más ciudades y Latinoamérica.</p><div class="meta">1.500 suscriptores y 2.000 usuarios de empresas</div></div>
+  </div>
+  <div class="esc">
+    <div class="cap">Ingreso neto al mes en el escenario base, desde que se abre el cobro</div>
+    <div class="row"><span>Mes 12</span><div class="b" style="width: 26.3%">$ 6,2 M</div></div>
+    <div class="row"><span>Mes 24</span><div class="b" style="width: 100%">$ 23,4 M</div></div>
+  </div>
+  <div class="foot"><span>$ 9.600 netos por suscriptor y $ 4.500 por usuario de empresas · detalle y escenarios en docs/negocio/monetizacion.md</span><span>Lukas</span></div>
+</section>
+
+<!-- 8 · estado y pedido -->
+<section class="s">
+  <div class="n">8</div>
+  <h2>Ya funciona. Ahora busco a los primeros clientes</h2>
+  <div class="cols ask">
+    <div>
+      <h3>Dónde está hoy</h3>
+      <ul>
+        <li>En alpha según el curso: funciona fuera de Jupyter</li>
+        <li>Importa extractos, los ordena con IA y arma el plan para salir de deudas</li>
+        <li>Dos sprints terminados, con 101 pruebas automáticas</li>
+        <li>Todo documentado en GitHub: backlog, arquitectura, pruebas, negocio y artículo</li>
+      </ul>
+    </div>
+    <div class="pide">
+      <h3 class="green">Lo que pido</h3>
+      <ul>
+        <li>Personas con tarjeta de crédito para la preventa del plan fundador</li>
+        <li>Un contacto en un fondo de empleados para el primer piloto</li>
+        <li>15 conversaciones: ¿cómo llevas hoy tus deudas?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Repositorio: github.com/juanjo44/lukas-app-gestion</span><span>Lukas</span></div>
+</section>
+
+<!-- anexo -->
+<section class="s divider">
+  <h2>Anexo para preguntas</h2>
+  <ul class="idx">
+    <li><b>A1</b>La IA y el MLOps</li>
+    <li><b>A2</b>Cómo la IA ordena un extracto</li>
+    <li><b>A3</b>Estado según la escala del curso</li>
+    <li><b>A4</b>Documentación del repositorio</li>
+    <li><b>A5</b>Números del modelo de negocio</li>
+  </ul>
+  <div class="foot"><span>Estas diapositivas no se presentan: son respaldo para las preguntas</span><span>Lukas</span></div>
+</section>
+
+<!-- A1 · IA y MLOps -->
+<section class="s">
+  <div class="n">A1</div>
   <h2>La IA no se queda en un notebook</h2>
   <div class="flow">
     <div class="box"><b>Datos</b><span>68.000 descripciones públicas (Hugging Face) + reglas colombianas</span></div>
@@ -182,17 +343,17 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div><b class="debt">36&nbsp;%</b>de acierto del modelo solo en descripciones colombianas: no conoce el Éxito ni el 4x1000</div>
     <div><b><span class="mark">79,5&nbsp;%</span></b>con reglas colombianas primero. Lo dudoso queda "por revisar" y se corrige</div>
   </div>
-  <div class="foot"><span>Resultados del Sprint 1 · conjunto colombiano de 151 descripciones escritas por el equipo</span><span>Lukas</span></div>
+  <div class="foot"><span>Anexo · Resultados del Sprint 1 · conjunto colombiano de 151 descripciones · los PDF se leen con 3 modelos locales de Ollama, trazados en MLflow</span><span>Lukas</span></div>
 </section>
 
-<!-- 5 -->
+<!-- A2 · categorización -->
 <section class="s">
-  <div class="n">5</div>
-  <h2>Demo: del extracto al plan</h2>
+  <div class="n">A2</div>
+  <h2>Cómo la IA ordena un extracto</h2>
   <div class="demo">
-    <div class="d"><div class="t">Paso 1</div><h3>Creo mi cuenta y subo el extracto</h3><p>24 movimientos de noviembre en CSV, con montos a la colombiana.</p></div>
+    <div class="d"><div class="t">Paso 1</div><h3>Subo el extracto</h3><p>24 movimientos de noviembre en CSV, con montos a la colombiana.</p></div>
     <div class="d"><div class="t">Paso 2</div><h3>Reglas y modelo categorizan</h3><p>21 salen por regla, 3 por el modelo y 1 queda por revisar.</p></div>
-    <div class="d"><div class="t">Paso 3</div><h3>Corrijo y veo mi plan de deudas</h3><p>Con 3 deudas y $&nbsp;1.070.000 al mes salgo en 16 meses, no en 28.</p></div>
+    <div class="d"><div class="t">Paso 3</div><h3>Corrijo lo dudoso</h3><p>La corrección queda como etiqueta para reentrenar.</p></div>
   </div>
   <div class="csv">
     <div class="r h"><span>Fecha</span><span>Descripción del banco</span><span>Valor</span><span>Categoría</span><span>Fuente</span></div>
@@ -202,12 +363,12 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div class="r"><span>25/11/2026</span><span>GITHUB INC</span><span>− 16.000</span><span class="cat">Suscripciones</span><span class="src">Modelo · 0,98</span></div>
     <div class="r"><span>22/11/2026</span><span>GALERIA ALAMEDA PUESTO 23</span><span>− 42.000</span><span class="cat">Restaurantes</span><span class="rev">Modelo · 0,41 · revisar</span></div>
   </div>
-  <div class="foot"><span>Salida real de la app con data/ejemplos/ y las deudas de la demo en docs/instalacion.md</span><span>Lukas</span></div>
+  <div class="foot"><span>Anexo · Salida real de la app con data/ejemplos/extracto_ahorros_noviembre.csv</span><span>Lukas</span></div>
 </section>
 
-<!-- 6 -->
+<!-- A3 · estado -->
 <section class="s">
-  <div class="n">6</div>
+  <div class="n">A3</div>
   <h2>Estado actual: en alpha</h2>
   <div class="bar">
     <div class="done">0–30 % · Idea y exploración</div>
@@ -220,7 +381,7 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div>
       <h3>Hecho</h3>
       <ul>
-        <li>Problema, segmento y modelo de negocio (BMC y Data Innovation Board)</li>
+        <li>Problema, segmento y modelo de negocio (BMC, monetización y Data Innovation Board)</li>
         <li>Backlog, sprints semanales, arquitectura y marca</li>
         <li>Sprint 1: categorizador híbrido con MLflow, API y app</li>
         <li>LLMOps: lectura de PDF con 3 modelos locales de Ollama</li>
@@ -237,29 +398,12 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Etapas según las "reglas callejeras" del curso: si solo funciona en Jupyter, no está en beta</span><span>Lukas</span></div>
+  <div class="foot"><span>Anexo · Etapas según las "reglas callejeras" del curso: si solo funciona en Jupyter, no está en beta</span><span>Lukas</span></div>
 </section>
 
-<!-- 7 -->
+<!-- A4 · documentación -->
 <section class="s">
-  <div class="n">7</div>
-  <h2>Gana con suscripciones, no con tus datos</h2>
-  <div class="plans">
-    <div class="plan"><div class="p">Gratis</div><div class="price">$ 0</div><div class="per">para siempre</div><p>Cuentas, deudas, patrimonio y una importación al mes.</p></div>
-    <div class="plan pro"><div class="p green">Premium</div><div class="price">$ 14.900</div><div class="per">al mes · $ 129.000 al año</div><p>Plan para salir de deudas, importaciones ilimitadas y avisos.</p></div>
-    <div class="plan"><div class="p">Fundador</div><div class="price">$ 99.000</div><div class="per">al año · preventa con cupos</div><p>Todo Premium para las primeras personas.</p></div>
-  </div>
-  <div class="nums">
-    <div><b>157</b>suscriptores cubren los costos del producto</div>
-    <div><b>8.500</b>suscriptores si paga 1 de cada 1.000 personas con tarjeta</div>
-    <div><b>0</b>venta de datos o publicidad: la confianza es el producto</div>
-  </div>
-  <div class="foot"><span>Precios propuestos para validar · referencia: Bolsio cobra $ 15.000 al mes en Colombia</span><span>Lukas</span></div>
-</section>
-
-<!-- 8 -->
-<section class="s">
-  <div class="n">8</div>
+  <div class="n">A4</div>
   <h2>Todo está documentado en el repositorio</h2>
   <div class="docs">
     <div>Backlog y plan de sprints<code>docs/backlog.md · docs/sprints.md</code></div>
@@ -267,16 +411,47 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div>Requisitos y especificación<code>docs/requisitos.md</code></div>
     <div>Instalación y Docker<code>docs/instalacion.md · docs/despliegue.md</code></div>
     <div>Pruebas<code>docs/pruebas.md · tests/</code></div>
-    <div>BMC y Data Innovation Board<code>docs/negocio/</code></div>
+    <div>BMC, monetización y DIB<code>docs/negocio/</code></div>
     <div>Misión, visión, OKR y KPI<code>docs/negocio/estrategia.md</code></div>
     <div>Artículo (secciones iniciales)<code>docs/articulo/</code></div>
     <div>Experimentos y LLMOps<code>MLflow · docs/llmops.md</code></div>
   </div>
   <div class="mv">
     <div><h3>Misión</h3><p>Que cada persona en Colombia sepa cuánto tiene y cuánto debe de verdad, y salga de deudas pagando menos intereses.</p></div>
-    <div><h3>Lo que pido</h3><p>Personas con tarjeta de crédito que quieran probar Lukas y contarme cómo llevan hoy sus deudas.</p></div>
+    <div><h3>Visión</h3><p>En 2030, ser en Latinoamérica la app de confianza para salir de deudas, sin pedir claves ni vender datos.</p></div>
   </div>
-  <div class="foot"><span>Repositorio: github.com/juanjo44/lukas-app-gestion</span><span>Lukas</span></div>
+  <div class="foot"><span>Anexo · Repositorio: github.com/juanjo44/lukas-app-gestion</span><span>Lukas</span></div>
+</section>
+
+<!-- A5 · números -->
+<section class="s">
+  <div class="n">A5</div>
+  <h2>Números del modelo de negocio</h2>
+  <div class="two">
+    <div>
+      <div class="tcap">Lo que deja cada suscriptor</div>
+      <table class="tb">
+        <tr><th>Concepto</th><th class="r">Valor</th></tr>
+        <tr><td>Ingreso neto por suscriptor</td><td class="r">$ 9.600 al mes</td></tr>
+        <tr><td>Costos fijos</td><td class="r">$ 1.500.000 al mes</td></tr>
+        <tr class="fuerte"><td>Punto de equilibrio</td><td class="r">157 suscriptores</td></tr>
+        <tr><td>Sueldo de tiempo completo</td><td class="r">782 suscriptores</td></tr>
+        <tr><td>Máximo para conseguir un suscriptor</td><td class="r">≈ $ 28.800</td></tr>
+        <tr><td>Vida media (si cancela el 6 % al mes)</td><td class="r">≈ 17 meses</td></tr>
+        <tr><td>Lo que deja en toda su vida</td><td class="r">≈ $ 160.000</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="tcap">Escenarios desde que se abre el cobro</div>
+      <table class="tb">
+        <tr><th>Escenario</th><th>Mes 12</th><th>Mes 24</th></tr>
+        <tr><td>Conservador</td><td>157 suscriptores<br>$ 1,5 M al mes</td><td>500 + 300 de empresas<br>$ 6,2 M al mes</td></tr>
+        <tr class="fuerte"><td>Base</td><td>500 + 300 de empresas<br>$ 6,2 M al mes</td><td>1.500 + 2.000 de empresas<br>$ 23,4 M al mes</td></tr>
+        <tr><td>Optimista</td><td>1.000 + 1.000 de empresas<br>$ 14,1 M al mes</td><td>4.000 + 8.000 de empresas<br>$ 74,4 M al mes</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Anexo · Supuestos propios para planear, no resultados · ingreso neto al mes · detalle en docs/negocio/monetizacion.md</span><span>Lukas</span></div>
 </section>
 
 </body>

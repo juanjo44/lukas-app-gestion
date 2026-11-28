@@ -12,7 +12,7 @@ Versión 2 (noviembre de 2026), rehecha a partir del plan de startup. Reemplaza 
 
 | Estructura de costos | Fuentes de ingreso |
 |---|---|
-| Costos fijos de unos **$1.500.000 al mes**: nube, dominio, herramientas, contador y registro de marca (amortizado) · Costos variables: comisión de la pasarela y, desde Alpha, el LLM de respaldo para movimientos difíciles · El tiempo del fundador (15 horas por semana mientras se valida) · Sin pauta paga hasta probar retención y conversión | **Premium:** $14.900 al mes o $129.000 al año · **Fundador (preventa):** $99.000 al año, congelado mientras siga activo, con cupos limitados · **Empresas y fondos de empleados (Versión 1):** un valor por empleado activo al mes · **Gratis:** cuentas, patrimonio y una importación al mes, para atraer · **Lo que no hace:** publicidad ni venta de datos |
+| Costos fijos de unos **$1.500.000 al mes**: nube, dominio, herramientas, contador y registro de marca (amortizado) · Costos variables: comisión de la pasarela y, desde Alpha, el LLM de respaldo para movimientos difíciles · El tiempo del fundador (15 horas por semana mientras se valida) · Sin pauta paga hasta probar retención y conversión | **Premium:** $14.900 al mes o $129.000 al año · **Fundador (preventa):** $99.000 al año, congelado mientras siga activo, con cupos limitados · **Empresas y fondos de empleados (Versión 1):** $5.000 + IVA por usuario activo al mes (propuesto), después de un piloto gratis de 3 meses · **Gratis:** cuentas, patrimonio y una importación al mes, para atraer · **Lo que no hace:** publicidad ni venta de datos |
 
 ## Números que sostienen el modelo
 
@@ -20,12 +20,16 @@ Versión 2 (noviembre de 2026), rehecha a partir del plan de startup. Reemplaza 
 |---|---|---|
 | Personas con tarjeta de crédito en Colombia | Más de 8,5 millones | [Superfinanciera vía Infobae](https://www.infobae.com/colombia/2026/04/30/pagos-con-tarjetas-de-credito-seran-mas-caros-en-mayo-de-2026-debido-a-movida-del-gobierno-petro-asi-quedaron-los-intereses/) |
 | Parte del ingreso de los hogares que se va en cuotas | 27,4 % | [Banco de la República vía La República](https://www.larepublica.co/finanzas-personales/los-hogares-colombianos-destinan-27-de-cada-100-al-pago-de-creditos-4431172) |
-| Tasa de usura (abril de 2026) | 26,76 % E.A. | [La República](https://www.larepublica.co/finanzas/estas-son-las-tarjetas-de-creditos-con-las-tasas-mas-caras-y-mas-baratas-para-compras-4362110) |
+| Personas con saldo en tarjeta de crédito | 7,6 millones, con 1,9 tarjetas en promedio | [TransUnion, segundo trimestre de 2026](https://www.transunion.co/content/dam/transunion/co/business/collateral/q2-26-ciir-report.pdf) |
+| Asociados a fondos de empleados | 1,3 millones en unos 1.500 fondos | [Analfe vía Portafolio](https://www.portafolio.co/contenido-patrocinado/fondos-de-empleados-el-poder-de-crecer-unidos-499806) |
+| Tasa de usura (noviembre de 2026) | 28,34 % E.A. | [Superfinanciera, Resolución 1707, vía Portafolio](https://www.portafolio.co/economia/finanzas/creditos-de-consumo-tendran-nuevo-tope-de-usura-en-noviembre-superfinanciera-lo-certifico-en-28-34-efectivo-anual-505461) |
 | Ingreso neto por suscriptor al mes | $9.600 | Hoja de números del plan (supuestos propios) |
 | Suscriptores para cubrir costos | **157** | $1.500.000 ÷ $9.600 |
 | Usuarios activos necesarios si paga el 5 % | 3.140 | |
 | Suscriptores si paga 1 de cada 1.000 personas con tarjeta | 8.500 | |
 | Referencia de precio | Bolsio: $15.000 al mes | Competencia en Colombia |
+
+El detalle de precios, fases, escenarios y canales está en el [plan de monetización](monetizacion.md).
 
 ## Por qué este modelo y no otro
 

@@ -1,18 +1,21 @@
 # Guion del pitch de Lukas (3 minutos)
 
-Estructura del curso: **problema, solución, estado actual y documentación**, con una demo en vivo.
+El pitch vende la idea: problema, solución, producto, mercado, cómo gana plata y qué pido. La tecnología queda en el anexo (A1 a A5), para las preguntas. Lo que pide el curso sigue ahí: el estado actual y la documentación están en la diapositiva 8, y la demo en la 4.
+
 Ritmo de referencia: unas 150 palabras por minuto. En la demo hablas más despacio porque estás haciendo clic. Los tiempos son acumulados.
 
 | Diapositiva | Tiempo | Acumulado |
 |---|---|---|
 | 1. Portada | 8 s | 0:08 |
-| 2. Problema | 22 s | 0:30 |
-| 3. Solución | 16 s | 0:46 |
-| 4. IA y MLOps | 23 s | 1:09 |
-| 5. Demo | 65 s | 2:14 |
-| 6. Estado actual | 19 s | 2:33 |
-| 7. Modelo de negocio | 13 s | 2:46 |
-| 8. Documentación y cierre | 14 s | 3:00 |
+| 2. Problema | 25 s | 0:33 |
+| 3. Solución | 15 s | 0:48 |
+| 4. Producto (demo) | 40 s | 1:28 |
+| 5. Mercado | 20 s | 1:48 |
+| 6. Modelo de negocio | 25 s | 2:13 |
+| 7. Plan de monetización | 27 s | 2:40 |
+| 8. Estado y lo que pido | 20 s | 3:00 |
+
+Andrea es una persona de ejemplo. Sus deudas son las de la demo y sus cifras salen de la app.
 
 ---
 
@@ -22,9 +25,9 @@ Ritmo de referencia: unas 150 palabras por minuto. En la demo hablas más despac
 
 Prepáralos una vez, con la API y la app corriendo (con Docker o sin él):
 
-1. Entrena el categorizador si no lo has hecho: `python -m lukas.ml.entrenar` (con Docker: `docker compose --profile entrenar run --rm entrenar`). Sin el modelo, en la columna Fuente no aparece «Modelo · 0,98».
+1. Entrena el categorizador si no lo has hecho: `python -m lukas.ml.entrenar` (con Docker: `docker compose --profile entrenar run --rm entrenar`).
 2. En **Cuentas**, crea «Ahorros nómina» (ahorros, Bancolombia, saldo 2.500.000) y «Visa Oro» (tarjeta de crédito, Davivienda, saldo −4.200.000).
-3. En **Importar extracto**, sube `data/ejemplos/extracto_tarjeta_noviembre.csv` a «Visa Oro». El extracto de ahorros lo subes en vivo.
+3. En **Importar extracto**, sube `data/ejemplos/extracto_tarjeta_noviembre.csv` a «Visa Oro» y guárdalo.
 4. En **Deudas**, registra estas tres:
 
    | Deuda | Tipo | Saldo | Tasa E.A. | Cuota mínima |
@@ -33,17 +36,15 @@ Prepáralos una vez, con la API y la app corriendo (con Docker o sin él):
    | Libre inversión | Libre inversión | 8.500.000 | 19,5 % | 380.000 |
    | Tarjeta Éxito | Tarjeta de crédito, sin vincular | 950.000 | 23,5 % | 90.000 |
 
-5. En el plan debe aparecer 1.070.000 al mes (es el valor sugerido). Revisa que diga **16 meses** (marzo de 2028), **28 meses** pagando solo mínimos y **$826.665** de ahorro. Si ves otras cifras, en el pitch di las que estén en pantalla.
+5. En el plan debe aparecer 1.070.000 al mes (es el valor sugerido). Revisa que diga **16 meses** con avalancha, **28 meses** pagando solo mínimos y **$826.665** de ahorro. Si ves otras cifras, en el pitch di las que estén en pantalla.
 
-Si ya subiste el extracto de ahorros en un ensayo, Lukas lo va a marcar como duplicado. Para la demo, crea otra cuenta de ahorros (por ejemplo, «Ahorros demo») y súbelo ahí.
+En vivo solo subes el extracto de ahorros para ver la vista previa: **no lo guardes**, así puedes repetir la demo las veces que quieras.
 
 ### Pestañas abiertas, en este orden
 
-1. La app en **Importar extracto**, con la cuenta de ahorros elegida.
+1. La app en **Importar extracto**, con «Ahorros nómina» elegida y `data/ejemplos/extracto_ahorros_noviembre.csv` a mano.
 2. La app en **Deudas**, con el plan a la vista.
-3. MLflow en el run `final-lr_caracteres`.
-4. El repositorio en GitHub, por si preguntan.
-5. VS Code con los tres archivos de [Si pide ver código](#si-pide-ver-código).
+3. Para las preguntas: MLflow en el run `final-lr_caracteres`, el repositorio en GitHub y VS Code con los archivos de [Si pide ver código](#si-pide-ver-código).
 
 Para el pitch no necesitas Ollama.
 
@@ -51,45 +52,76 @@ Para el pitch no necesitas Ollama.
 
 ## 1. Portada · 8 s
 
-> Soy Juan José y les presento Lukas: una app que te dice cuánto tienes, cuánto debes y en qué orden pagar.
+> ¿Sabes cuánto debes en total, sumando todas tus tarjetas y créditos? Soy Juan José y les presento Lukas.
 
-## 2. Problema · 22 s
+## 2. Problema · 25 s
 
-> En Colombia, 8,5 millones de personas tienen tarjeta de crédito y los hogares ya destinan el 27 % de su ingreso a cuotas, con tasas cerca de la usura, que este mes es 28,34 %. Cada banco te muestra su cuota, pero nadie te dice cuánto debes en total ni en qué orden pagar para salir antes.
+> Andrea tiene dos tarjetas y un crédito. Cada mes paga 890.000 pesos de mínimos y no sabe que así tarda 28 meses en salir. No es la única: 7,6 millones de colombianos deben en su tarjeta, y los hogares ya destinan el 27 % de su ingreso a cuotas. Cada banco te muestra su cuota; nadie te muestra el total.
 
-## 3. Solución · 16 s
+## 3. Solución · 15 s
 
-> Lukas arma tu cuadre en cinco minutos y sin pedirte las claves del banco. Subes el extracto, la IA categoriza cada movimiento y ves tu patrimonio y tu plan para salir de deudas. No competimos por anotar gastos: entramos por la deuda.
+> Lukas arma tu cuadre en cinco minutos, sin pedirte las claves del banco. Subes el extracto, la IA ordena cada movimiento y ves tu deuda total y tu plan para salir. No competimos por anotar gastos: entramos por la deuda.
 
-## 4. IA y MLOps · 23 s
-
-> La IA no se queda en un notebook. Comparo cuatro modelos con 68.000 descripciones públicas, cada experimento queda en MLflow y un modelo solo pasa a producción si logra F1 de 0,85 y le gana al actual. Sacó 0,998, pero en descripciones colombianas acierta solo 36 %. Con reglas colombianas primero llegamos a 79,5 %.
-
-## 5. Demo · 65 s
+## 4. Producto · 40 s
 
 Cambia a la app. Lo que está entre paréntesis es lo que haces mientras hablas.
 
-> *(Pestaña Importar extracto, subes `extracto_ahorros_noviembre.csv`)* Ya creé mi cuenta de ahorros. Subo el extracto de noviembre, tal como sale del banco.
+> *(Pestaña Importar extracto, subes `extracto_ahorros_noviembre.csv`)* Andrea sube su extracto tal como sale del banco, y en segundos Lukas ordena sus 24 movimientos.
 >
-> De 24 movimientos, 21 los resuelven las reglas y 3 el modelo. Este de la galería quedó por revisar. *(Guardas, vas a Movimientos, activas «Solo por revisar», lo cambias a Mercado y guardas)* Lo corrijo a Mercado, y esa corrección queda para reentrenar.
->
-> *(Pestaña Deudas)* Ahora el Sprint 2: dos tarjetas y un crédito, 14,7 millones. Con 1.070.000 al mes salgo en 16 meses, no en 28 como pagando solo mínimos, y me ahorro 826.000 pesos de intereses. Aquí comparo la avalancha y la bola de nieve.
->
-> *(Pestaña MLflow)* Y en MLflow están los cuatro modelos y la versión champion.
+> *(Pestaña Deudas)* Y aquí está lo que ningún banco le muestra: debe 14,7 millones y paga 253.000 pesos de intereses al mes. Con 180.000 pesos más al mes y en el orden correcto, sale en 16 meses, no en 28, y se ahorra 826.000 pesos.
 
-**Si la demo falla:** no la arregles en vivo. Vuelve a la diapositiva 5, que tiene la salida real y las cifras del plan, y di: «Así se ve el resultado; el repositorio tiene las instrucciones para correrlo».
+Vuelve a las diapositivas.
 
-## 6. Estado actual · 19 s
+**Si la demo falla:** no la arregles en vivo. La diapositiva 4 tiene la pantalla real con las mismas cifras: muéstrala y di lo mismo.
 
-> Según las reglas del curso, Lukas está en alpha: funciona fuera de Jupyter. Van dos sprints, con Docker, PostgreSQL, 101 pruebas y CI en GitHub. Para leer PDF comparé tres modelos locales con Ollama, trazados en MLflow. Sigue entrenar con extractos colombianos reales y monitorear el modelo.
+## 5. Mercado · 20 s
 
-## 7. Modelo de negocio · 13 s
+> Andrea no está sola. 13,4 millones de colombianos tienen saldo en algún crédito, y 7,6 millones en su tarjeta: ese es nuestro primer cliente. Si cada uno pagara el plan anual, serían casi un billón de pesos al año. Nuestra meta a dos años es modesta: 1.500 suscriptores.
 
-> Lukas gana con suscripciones, no vendiendo datos: un plan gratis y uno Premium de 14.900 pesos al mes. Con 157 suscriptores cubre sus costos.
+## 6. Modelo de negocio · 25 s
 
-## 8. Documentación y cierre · 14 s
+> Lukas gana con suscripciones, no con publicidad ni vendiendo datos. Lo gratis te muestra el problema: cuánto debes y cuánto tardas pagando mínimos. Premium, a 14.900 pesos al mes, te da el plan. Para Andrea, eso es menos del 6 % de lo que paga de intereses cada mes, y se ahorra 3,5 veces lo que le cuesta.
 
-> Todo está en el repositorio de GitHub: backlog, sprints, arquitectura, pruebas, despliegue y el borrador del artículo. Busco personas con tarjeta de crédito que quieran probar Lukas. Gracias.
+## 7. Plan de monetización · 27 s
+
+> El plan va por etapas. Primero, una preventa: 10 planes fundador antes de construir más. Luego la suscripción: con 157 suscriptores, Lukas cubre sus costos. Después, los fondos de empleados, que pagan 5.000 pesos por cada asociado que lo use, y son 1,3 millones de asociados. En el escenario base, a los dos años, son 23 millones de pesos al mes.
+
+## 8. Estado y lo que pido · 20 s
+
+> Lukas ya funciona: está en alpha, con dos sprints, 101 pruebas y todo documentado en GitHub. Ahora busco a los primeros clientes: personas con tarjeta que quieran el plan fundador y un contacto en un fondo de empleados para el primer piloto. Gracias.
+
+---
+
+## Preguntas probables
+
+### Sobre el negocio
+
+| Pregunta | Respuesta corta | Apóyate en |
+|---|---|---|
+| ¿Por qué pagaría alguien si hay apps gratis? | Anotar gastos ya es gratis. Lo que vale es dejar de perder plata en intereses: Premium cuesta menos del 6 % de los intereses que Andrea paga cada mes. | Diapositiva 6 |
+| ¿De dónde sale el ahorro de $826.665? | De pagar $180.000 más al mes y en el orden correcto. Lukas lo hace visible y dice el orden; el que paga es la persona. | Diapositiva 4 |
+| ¿Cuánto le queda a Lukas por suscriptor? | $9.600 al mes. Es un supuesto de la hoja de números: lo que queda del precio después de impuestos, la comisión de la pasarela y los costos variables. Con costos fijos de $1.500.000, el equilibrio son 157 suscriptores. | A5 |
+| ¿Qué pasa cuando la persona sale de deudas? | El camino dura entre 12 y 28 meses. Al terminar, Lukas pasa a metas de ahorro, inversiones y el cuadre semanal, y el plan anual también ayuda a retener. | `docs/negocio/monetizacion.md` |
+| ¿Por qué pagaría un fondo de empleados? | Los fondos les prestan plata a sus asociados: les conviene que manejen bien sus deudas. Para una empresa, el estrés financiero se traduce en ausentismo y rotación. Y nunca ven los datos de una persona, solo cifras agregadas. | Diapositiva 7 |
+| ¿Por qué no cobrar comisión por créditos o compra de cartera? | El incentivo sería empujar más deuda. Mint vivía de eso y cerró en 2024; las que crecieron después cobran suscripción. | `docs/negocio/bmc.md` |
+| ¿Cómo van a conseguir usuarios? | Contenido corto sobre «cuánto te cuesta pagar el mínimo», una calculadora gratuita, referidos y afiliados. Tope: $28.800 por suscriptor, tres meses de ingreso. | `docs/negocio/monetizacion.md` |
+| ¿1.500 suscriptores en dos años es realista? | Es el 0,02 % de quienes deben en tarjeta. Antes de eso hay una puerta: 10 preventas. Si no se venden, se replantea. | Diapositivas 5 y 7 |
+| ¿En qué se diferencia de Bolsio o de la app del banco? | El banco ve solo sus productos. Bolsio se enfoca en el presupuesto. Lukas se enfoca en la deuda total y el orden para pagarla. | Diapositiva 3 |
+| ¿Por qué no conectarse directo a los bancos? | Exige convenios y agregadores pagos; con el decreto de finanzas abiertas llegará en unos años. El extracto funciona hoy y no pide claves. | — |
+| ¿Es asesoría financiera? | No. Lukas informa y calcula; no recomienda productos. | — |
+
+### Sobre la tecnología
+
+| Pregunta | Respuesta corta | Apóyate en |
+|---|---|---|
+| ¿Dónde está la IA? | Un categorizador híbrido: reglas de comercios colombianos y un modelo de texto entrenado con 68.000 descripciones públicas. Solo pasa a producción si logra F1 de 0,85 y le gana al actual. | A1 |
+| ¿Un F1 de 0,998 no es sobreajuste? | Es optimista porque los datos son sintéticos. Por eso medimos aparte en descripciones colombianas: el modelo solo da 36 %, y con reglas primero, 79,5 %. | A1 |
+| ¿Cómo categoriza un extracto? | 21 de 24 movimientos salen por regla, 3 por el modelo, y lo dudoso queda por revisar. La corrección se guarda para reentrenar. | A2 |
+| ¿Por qué MLflow y no Langfuse? | MLflow maneja el modelo clásico y también traza LLM: un solo servidor. Langfuse en local exige Postgres, ClickHouse y Redis, y en la nube recibiría datos bancarios. | — |
+| ¿Qué modelos leen los PDF? | Tres modelos locales en Ollama que caben en una GPU de 6 GB: qwen3.5:4b, gemma3:4b y llama3.2:3b, comparados sobre 9 extractos ficticios. Si ya corriste `python -m lukas.llm.comparar`, di el ganador; si no, el modelo por defecto es qwen3.5:4b. | — |
+| ¿Cómo calculan el plan? | La tasa E.A. se pasa a mensual, el interés se cobra sobre el saldo de cada mes y la cuota mínima es fija. Avalancha paga primero la de mayor tasa; bola de nieve, la de menor saldo. | `lukas/finanzas/deudas.py` |
+| ¿Qué base de datos usan? | SQLite en local y PostgreSQL en Docker, con el mismo código (SQLAlchemy). | — |
+| ¿En qué etapa está? | Alpha según las reglas del curso: funciona fuera de Jupyter. | A3 |
 
 ---
 
@@ -112,7 +144,7 @@ lukas-app-gestion/
 ├── data/                  muestra de entrenamiento, conjunto colombiano, PDF de prueba y extractos de ejemplo
 ├── tests/                 101 pruebas con pytest
 ├── scripts/               análisis del conjunto colombiano y generador de los PDF de prueba
-├── docs/                  documentación del curso: Scrum, arquitectura, requisitos, pruebas, negocio, artículo y pitch
+├── docs/                  Scrum, arquitectura, requisitos, pruebas, negocio (BMC, monetización, DIB), artículo y pitch
 ├── Dockerfile, docker-compose.yml, docker/    contenedores: PostgreSQL, MLflow, API y app
 └── .github/workflows/ci.yml                    CI: ruff, pruebas contra PostgreSQL y construcción de la imagen
 ```
@@ -131,9 +163,9 @@ lukas-app-gestion/
 
 1. **README:** «Aquí está qué es Lukas, en qué va y cómo correrlo con un solo comando de Docker».
 2. **`docs/backlog.md` y `docs/sprints.md`:** «El backlog con historias y criterios de aceptación, y los sprints de una semana con sus puntos».
-3. **`lukas/`:** «El código va por módulos: `ml` para el categorizador, `llm` para los PDF, `finanzas` para la base de datos y las deudas, y `api` para FastAPI».
-4. **Pull requests:** «Cada incremento entró por un pull request…».
-5. **Actions:** «…y las pruebas corren solas en cada cambio».
+3. **`docs/negocio/monetizacion.md`:** «El plan de monetización: precios, fases, escenarios y el canal de empresas».
+4. **`lukas/`:** «El código va por módulos: `ml` para el categorizador, `llm` para los PDF, `finanzas` para la base de datos y las deudas, y `api` para FastAPI».
+5. **Pull requests y Actions:** «Cada incremento entró por un pull request, y las pruebas corren solas en cada cambio».
 
 ## Si pide ver código
 
@@ -147,30 +179,11 @@ Explica cada archivo en una frase; no lo leas línea por línea.
 
 ---
 
-## Preguntas probables
-
-| Pregunta | Respuesta corta |
-|---|---|
-| ¿Por qué no conectarse directo a los bancos? | Exige convenios y agregadores pagos; con el decreto de finanzas abiertas eso llegará en unos años. Mientras tanto, el extracto funciona hoy y no pide claves. |
-| ¿Con qué datos entrenaron? | Un dataset público de Hugging Face: 68.000 descripciones sintéticas de extractos de EE. UU., licencia MIT. El Sprint 3 agrega extractos colombianos reales anonimizados y las correcciones de los usuarios. |
-| ¿Un F1 de 0,998 no es sobreajuste? | Es optimista porque los datos son sintéticos y salen de plantillas. Por eso medimos aparte en descripciones colombianas: ahí el modelo solo da 36 %. Esa es la cifra que importa y la que vamos a subir. |
-| ¿Por qué reglas si tienen un modelo? | Porque el modelo no conoce comercios colombianos. Las reglas son baratas, explicables y aciertan en todo lo que cubren; el modelo cubre el resto. |
-| ¿Qué pasa si el modelo se equivoca? | La persona corrige la categoría, esa corrección se guarda como etiqueta y el modelo se reentrena; solo reemplaza al actual si no empeora la métrica. |
-| ¿Por qué MLflow y no Langfuse? | MLflow ya maneja el modelo clásico y ahora también traza LLM: un solo servidor para los dos. Langfuse en local exige Postgres, ClickHouse y Redis, y en la nube recibiría datos bancarios. |
-| ¿Qué modelos usaron para extraer datos de los PDF? | Tres modelos locales en Ollama que caben en una GPU de 6 GB: qwen3.5:4b, gemma3:4b y llama3.2:3b. Se comparan con F1 sobre 9 extractos PDF ficticios con 186 movimientos, y cada llamada queda como traza en MLflow. |
-| ¿Cuál de los tres ganó? | Si ya corriste `python -m lukas.llm.comparar`, di el ganador y su F1. Si no: «Por defecto uso qwen3.5:4b; la comparación completa corre en mi GPU y el resultado queda en MLflow». |
-| ¿Cómo calculan el plan? | La tasa E.A. se pasa a mensual, el interés se cobra sobre el saldo de cada mes y la cuota mínima es fija. Lo que sobra va a la deuda objetivo; cuando una se salda, su cuota pasa a la siguiente. |
-| ¿Avalancha o bola de nieve? | La avalancha paga primero la de mayor tasa y paga menos intereses. La bola de nieve paga primero la más pequeña y cierra deudas antes, lo que motiva. Lukas muestra las dos y la persona decide. |
-| ¿Qué base de datos usan? | SQLite en local y PostgreSQL en Docker. Es el mismo código con SQLAlchemy; lo decide la variable `DATABASE_URL`. |
-| ¿Para qué Docker? | Para que corra igual en cualquier máquina: un comando levanta PostgreSQL, MLflow, la API y la app, y el CI construye la misma imagen. |
-| ¿Está publicado en internet? | Todavía no. Se puede subir a un servidor con Docker Compose, pero no hay inicio de sesión hasta el Sprint 5, así que no lo publico con datos reales. |
-| ¿En qué se diferencia de Bolsio o de la app del banco? | El banco ve solo sus productos. Bolsio se enfoca en el presupuesto. Lukas se enfoca en la deuda total y el orden para pagarla. |
-| ¿Es asesoría financiera? | No. Lukas informa y calcula; no recomienda productos. |
-
 ## Fuentes de las cifras
 
-- 8,5 millones de personas con tarjeta: Superintendencia Financiera, citada por Infobae (abril de 2026).
+- 7,6 millones de personas con saldo en tarjeta, 1,9 tarjetas en promedio, y 13,4 millones con saldo en algún crédito: TransUnion, Indicador de la Industria de Crédito, segundo trimestre de 2026.
 - 27,4 % del ingreso en cuotas: Banco de la República, citado por La República (2026).
 - Tasa de usura de 28,34 % E.A. para noviembre de 2026: Superintendencia Financiera, Resolución 1707 de 2026, citada por Portafolio.
-- 157 suscriptores para el punto de equilibrio: hoja de números del plan de startup (supuestos propios).
-- Cifras de la demo: salida de la app con los extractos de `data/ejemplos/` y las deudas de `docs/instalacion.md`.
+- 1,3 millones de asociados en unos 1.500 fondos de empleados: Analfe, citada por Portafolio.
+- Precios, costos, punto de equilibrio y escenarios: supuestos propios del plan de startup, detallados en `docs/negocio/monetizacion.md`.
+- Cifras de Andrea: salida de la app con las deudas de `docs/instalacion.md`.
