@@ -54,6 +54,30 @@ flowchart LR
 
 El modelo se entrena con el dataset público [`DoDataThings/us-bank-transaction-categories-v2`](https://huggingface.co/datasets/DoDataThings/us-bank-transaction-categories-v2) (MIT). Como ese dataset es de EE. UU., Lukas aplica primero reglas de comercios y conceptos colombianos (Éxito, D1, Emcali, Nequi, 4x1000, cuota de manejo…) y usa el modelo para el resto. Detalle en [arquitectura](docs/arquitectura.md).
 
+## Dos tareas de IA, dos comandos
+
+Lukas tiene dos componentes de IA y cada uno se compara y se registra por separado en MLflow:
+
+| Comando | Qué hace | Modelos que compara | Necesita Ollama | Experimento en MLflow |
+|---|---|---|---|---|
+| `python -m lukas.ml.entrenar` | Entrena el **categorizador**: toma la descripción de un movimiento y le asigna una categoría (Mercado, Transporte…) | 4 modelos clásicos de scikit-learn: `nb_palabras`, `lr_palabras`, `lr_caracteres` y `svm_palabras` | No | `lukas-categorizador` |
+| `python -m lukas.llm.comparar` | Compara los **modelos de lenguaje** que leen un extracto en PDF y sacan fecha, descripción y valor | 3 modelos de Ollama: `qwen3.5:4b`, `gemma3:4b` y `llama3.2:3b` | Sí, con los tres modelos descargados | `lukas-extraccion-llm` |
+
+- **MLOps** (taller 1): `lukas.ml.entrenar` compara modelos clásicos, aplica la puerta de calidad y registra el ganador como `@champion`.
+- **LLMOps** (taller 2): `lukas.llm.comparar` compara los tres modelos de lenguaje para la extracción de datos y guarda una traza por cada llamada (pestaña **Traces**).
+- Son independientes: la comparación de Ollama no necesita el categorizador entrenado. La app sí usa los dos: el modelo de Ollama saca los movimientos del PDF y el categorizador los clasifica (sin categorizador entrenado, la app usa solo las reglas).
+
+**Orden recomendado**
+
+```bash
+python -m lukas.ml.entrenar               # 1. categorizador (≈1 min, no usa la GPU)
+ollama pull qwen3.5:4b                    # 2. modelos de Ollama, una sola vez
+ollama pull gemma3:4b
+ollama pull llama3.2:3b
+python -m lukas.llm.comparar --limite 3   # 3. prueba rápida
+python -m lukas.llm.comparar              # 4. comparación completa
+```
+
 ## Documentación
 
 | Documento | Contenido |

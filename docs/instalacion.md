@@ -39,7 +39,18 @@ pytest
 
 Deben pasar las 86 pruebas en unos 40 segundos.
 
-## 3. Entrenar el categorizador
+## 3. Qué comando usar
+
+Lukas tiene dos componentes de IA con comandos distintos:
+
+| Comando | Qué hace | Modelos que compara | Necesita Ollama | Experimento en MLflow |
+|---|---|---|---|---|
+| `python -m lukas.ml.entrenar` | Entrena el **categorizador**: toma la descripción de un movimiento y le asigna una categoría (Mercado, Transporte…) | 4 modelos clásicos de scikit-learn: `nb_palabras`, `lr_palabras`, `lr_caracteres` y `svm_palabras` | No | `lukas-categorizador` |
+| `python -m lukas.llm.comparar` | Compara los **modelos de lenguaje** que leen un extracto en PDF y sacan fecha, descripción y valor | 3 modelos de Ollama: `qwen3.5:4b`, `gemma3:4b` y `llama3.2:3b` | Sí, con los tres modelos descargados | `lukas-extraccion-llm` |
+
+Esta guía cubre el primero (pasos 3 a 7). El segundo, que necesita Ollama, está en la sección 7.1 y en [llmops.md](llmops.md). Son independientes; la app usa los dos cuando importas un PDF.
+
+## 3.1 Entrenar el categorizador
 
 ```bash
 python -m lukas.ml.entrenar
