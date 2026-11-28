@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Datos y artefactos que no se versionan
+data/raw/
+data/*.db
+mlflow.db
+mlruns/
+mlartifacts/
+reportes/
+
+# Entorno
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Enlaces simbólicos locales a la skill de Streamlit dentro de .venv
+.agents/
+.claude/

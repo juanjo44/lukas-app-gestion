@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lukas · Pitch</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+:root {
+  --fondo: #F1F5F1; --sup: #FFFFFF; --tinta: #0E2A20; --tinta2: #43584E;
+  --verde: #0A7A50; --deuda: #B3361F; --resalta: #E9B730; --grid: #D8E6DC; --grid2: #C6D8CC;
+}
+@page { size: 1920px 1080px; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Archivo", sans-serif; color: var(--tinta); background: #888; }
+.s {
+  width: 1920px; height: 1080px; position: relative; overflow: hidden; break-after: page;
+  background-color: var(--fondo);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+  padding: 120px 150px 90px 230px;
+}
+.s::before { content: ""; position: absolute; left: 168px; top: 0; bottom: 0; width: 2px; background: #E3A79B; }
+.n { position: absolute; left: 60px; top: 112px; width: 80px; text-align: right; font-size: 26px; font-weight: 600; color: var(--tinta2); font-variant-numeric: tabular-nums; }
+.foot { position: absolute; left: 230px; right: 150px; bottom: 44px; display: flex; justify-content: space-between; font-size: 20px; color: var(--tinta2); }
+h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -1px; line-height: 0.98; }
+h2 { font-size: 76px; max-width: 1560px; margin-bottom: 52px; }
+p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
+.mark { background: linear-gradient(transparent 58%, var(--resalta) 58%, var(--resalta) 92%, transparent 92%); padding: 0 6px; }
+.under { border-bottom: 6px double var(--tinta); }
+.debt { color: var(--deuda); }
+.green { color: var(--verde); }
+.small { font-size: 22px; color: var(--tinta2); }
+
+/* 1 · portada */
+.cover h1 { font-size: 220px; letter-spacing: -6px; margin-top: 90px; }
+.cover .tag { font-size: 56px; font-stretch: 112%; font-weight: 600; margin-top: 40px; max-width: 880px; line-height: 1.15; }
+.cover .who { position: absolute; left: 230px; bottom: 110px; font-size: 28px; line-height: 1.5; color: var(--tinta2); }
+.cover .who b { color: var(--tinta); font-weight: 600; }
+.ledger { position: absolute; right: 150px; top: 330px; width: 560px; background: var(--sup); border: 2px solid var(--tinta); padding: 34px 40px; font-size: 32px; box-shadow: 10px 10px 0 var(--tinta); }
+.ledger .row { display: flex; justify-content: space-between; padding: 10px 0; font-variant-numeric: tabular-nums; }
+.ledger .tot { border-top: 3px solid var(--tinta); margin-top: 10px; padding-top: 16px; font-weight: 800; font-stretch: 115%; font-size: 40px; }
+.ledger .tot span:last-child { border-bottom: 6px double var(--tinta); }
+
+/* 2 · problema */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 20px; }
+.stat .big { font-size: 118px; white-space: nowrap; font-weight: 800; font-stretch: 118%; letter-spacing: -3px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .lbl { font-size: 30px; line-height: 1.3; margin-top: 18px; max-width: 460px; }
+.quote { margin-top: 80px; font-size: 44px; font-weight: 600; font-stretch: 105%; max-width: 1450px; line-height: 1.22; }
+
+/* 3 · solución */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 10px; }
+.step { background: var(--sup); border: 2px solid var(--tinta); padding: 36px 36px 40px; min-height: 360px; }
+.step .k { font-size: 26px; font-weight: 700; color: var(--verde); margin-bottom: 22px; }
+.step h3 { font-size: 46px; font-stretch: 112%; font-weight: 800; line-height: 1.05; margin-bottom: 24px; }
+.step p { font-size: 28px; }
+.step.ai { border-color: var(--verde); box-shadow: 10px 10px 0 var(--verde); }
+.vs { margin-top: 44px; font-size: 30px; max-width: 1500px; }
+
+/* 4 · IA y MLOps */
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 30px; }
+.box { background: var(--sup); border: 2px solid var(--tinta); padding: 30px 28px; width: 262px; min-height: 270px; position: relative; }
+.box b { display: block; font-size: 34px; font-stretch: 110%; font-weight: 800; margin-bottom: 12px; }
+.box span { font-size: 26px; line-height: 1.3; display: block; color: var(--tinta2); }
+.arrow { width: 44px; display: flex; align-items: center; justify-content: center; font-size: 40px; color: var(--tinta); }
+.box.model { border-color: var(--verde); box-shadow: 8px 8px 0 var(--verde); }
+.box.mon { border-color: var(--deuda); }
+.res { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+.res div { border-top: 3px solid var(--tinta); padding-top: 18px; font-size: 28px; line-height: 1.3; }
+.res b { display: block; font-size: 96px; font-weight: 800; font-stretch: 118%; letter-spacing: -2px; line-height: 1; margin-bottom: 12px; font-variant-numeric: tabular-nums; }
+
+/* 5 · demo */
+.demo { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.demo .d { border-top: 6px solid var(--verde); padding-top: 24px; }
+.demo .d .t { font-size: 30px; color: var(--verde); font-weight: 700; }
+.demo .d h3 { font-size: 44px; font-stretch: 112%; font-weight: 800; margin: 10px 0 18px; line-height: 1.05; }
+.demo .d p { font-size: 28px; }
+.csv { margin-top: 70px; background: var(--sup); border: 2px solid var(--tinta); font-size: 26px; font-variant-numeric: tabular-nums; width: 1480px; }
+.csv { margin-top: 56px; width: 1540px; font-size: 24px; }
+.csv .r { display: grid; grid-template-columns: 160px 1fr 150px 250px 290px; column-gap: 36px; padding: 12px 30px; border-bottom: 1px solid var(--grid2); }
+.csv .rev { color: var(--deuda); font-weight: 700; }
+.csv .src { color: var(--tinta2); }
+.csv .r.h { font-weight: 700; background: #E6EFE8; }
+.csv .r span:nth-child(3) { text-align: right; }
+.csv .cat { color: var(--verde); font-weight: 700; }
+
+/* 6 · estado */
+.bar { margin-top: 84px; position: relative; height: 90px; width: 1500px; display: grid; grid-template-columns: 30fr 40fr 20fr 10fr; }
+.bar div { border: 2px solid var(--tinta); border-right: none; padding: 14px 20px; font-size: 24px; background: var(--sup); }
+.bar div:last-child { border-right: 2px solid var(--tinta); }
+.bar .on { background: var(--resalta); font-weight: 700; }
+.pin { position: absolute; top: -56px; left: 30%; font-size: 26px; font-weight: 700; color: var(--verde); }
+.bar .done { background: #DCEBE0; color: var(--tinta2); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; margin-top: 64px; }
+.cols h3 { font-size: 34px; font-stretch: 112%; font-weight: 800; margin-bottom: 16px; }
+.cols li { font-size: 28px; line-height: 1.38; margin: 0 0 8px 30px; }
+.cols li::marker { color: var(--verde); }
+
+/* 7 · negocio */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.plan { background: var(--sup); border: 2px solid var(--tinta); padding: 34px 36px; }
+.plan .p { font-size: 30px; font-weight: 700; }
+.plan .price { font-size: 72px; font-weight: 800; font-stretch: 118%; letter-spacing: -2px; margin: 12px 0 6px; font-variant-numeric: tabular-nums; }
+.plan .per { font-size: 24px; color: var(--tinta2); margin-bottom: 18px; }
+.plan p { font-size: 26px; }
+.plan.pro { border-color: var(--verde); box-shadow: 10px 10px 0 var(--verde); }
+.nums { margin-top: 70px; display: flex; gap: 90px; }
+.nums div { font-size: 28px; line-height: 1.3; max-width: 420px; }
+.nums b { display: block; font-size: 84px; font-weight: 800; font-stretch: 118%; letter-spacing: -2px; line-height: 1; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+
+/* 8 · documentación */
+.docs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px 50px; margin-top: 10px; }
+.docs div { font-size: 28px; padding: 16px 0; border-bottom: 2px solid var(--grid2); }
+.docs code { font-family: "Archivo"; font-stretch: 85%; color: var(--tinta2); font-size: 22px; display: block; margin-top: 4px; }
+.mv { margin-top: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.mv h3 { font-size: 30px; color: var(--verde); margin-bottom: 10px; }
+.mv p { font-size: 32px; font-weight: 600; font-stretch: 105%; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="s cover">
+  <div class="n">1</div>
+  <h1>Lukas</h1>
+  <p class="tag">Cuánto tienes, cuánto debes <span class="mark">y en qué orden pagar</span>.</p>
+  <div class="ledger">
+    <div class="row"><span>Cuentas</span><span>$ 4.200.000</span></div>
+    <div class="row"><span>Inversiones</span><span>$ 3.000.000</span></div>
+    <div class="row debt"><span>Tarjetas</span><span>− $ 5.850.000</span></div>
+    <div class="row debt"><span>Crédito</span><span>− $ 2.100.000</span></div>
+    <div class="row tot"><span>Tu plata</span><span>− $ 750.000</span></div>
+  </div>
+  <div class="who"><b>Juan José Betancourt Osorio</b><br>Gestión de Proyecto en IA y Ciencia de Datos · Maestría en IA y Ciencia de Datos · UAO</div>
+</section>
+
+<!-- 2 -->
+<section class="s">
+  <div class="n">2</div>
+  <h2>Pagamos cuotas sin saber cuánto debemos</h2>
+  <div class="stats">
+    <div class="stat"><div class="big">8,5 M</div><div class="lbl">personas en Colombia tienen al menos una tarjeta de crédito</div></div>
+    <div class="stat"><div class="big debt">27,4&nbsp;%</div><div class="lbl">del ingreso de los hogares se va en cuotas de crédito</div></div>
+    <div class="stat"><div class="big">26,76&nbsp;%</div><div class="lbl">E.A. es la tasa de usura: las tarjetas cobran cerca de ese tope</div></div>
+  </div>
+  <p class="quote">Cada banco muestra su cuota del mes. Nadie te muestra la deuda total, cuánto pagas de intereses ni <span class="mark">en qué orden pagar para salir antes</span>.</p>
+  <div class="foot"><span>Fuentes: Superfinanciera (2026), Banco de la República vía La República (2026), tasa de usura de abril de 2026</span><span>Lukas</span></div>
+</section>
+
+<!-- 3 -->
+<section class="s">
+  <div class="n">3</div>
+  <h2>Un cuadre completo en 5 minutos, sin claves del banco</h2>
+  <div class="steps">
+    <div class="step"><div class="k">1 · Importa</div><h3>Subes el extracto de tu banco</h3><p>El CSV que descargas del portal, con fecha, descripción y valor. No pedimos usuario ni contraseña.</p></div>
+    <div class="step ai"><div class="k">2 · La IA ordena</div><h3>Cada movimiento queda categorizado</h3><p>Reglas de comercios colombianos y un modelo de machine learning asignan la categoría. Tus correcciones lo entrenan.</p></div>
+    <div class="step"><div class="k">3 · Decides</div><h3>Ves tu patrimonio y tu plan de deudas</h3><p>Cuánto tienes menos cuánto debes, y en qué orden pagar para ahorrar intereses.</p></div>
+  </div>
+  <p class="vs">Las apps de los bancos ven un solo banco. Las de gastos anotan, pero no entienden cortes, cuotas ni intereses. Lukas entra por <span class="mark">la deuda</span>.</p>
+  <div class="foot"><span>Solución</span><span>Lukas</span></div>
+</section>
+
+<!-- 4 -->
+<section class="s">
+  <div class="n">4</div>
+  <h2>La IA no se queda en un notebook</h2>
+  <div class="flow">
+    <div class="box"><b>Datos</b><span>68.000 descripciones públicas (Hugging Face) + reglas colombianas</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Entrenar</b><span>4 modelos comparados; cada experimento en MLflow</span></div>
+    <div class="arrow">→</div>
+    <div class="box model"><b>Registrar</b><span>Solo si F1 ≥ 0,85 y le gana al actual: queda como @champion</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><b>Servir</b><span>API con FastAPI y la app en Streamlit</span></div>
+    <div class="arrow">→</div>
+    <div class="box mon"><b>Monitorear</b><span>Predicciones y correcciones guardadas; drift en el Sprint 4</span></div>
+  </div>
+  <div class="res">
+    <div><b class="green">0,998</b>F1 macro en datos de prueba del dataset público. Pasa la puerta de 0,85</div>
+    <div><b class="debt">36&nbsp;%</b>de acierto del modelo solo en descripciones colombianas: no conoce el Éxito ni el 4x1000</div>
+    <div><b><span class="mark">79,5&nbsp;%</span></b>con reglas colombianas primero. Lo dudoso queda "por revisar" y se corrige</div>
+  </div>
+  <div class="foot"><span>Resultados del Sprint 1 · conjunto colombiano de 151 descripciones escritas por el equipo</span><span>Lukas</span></div>
+</section>
+
+<!-- 5 -->
+<section class="s">
+  <div class="n">5</div>
+  <h2>Demo del Sprint 1</h2>
+  <div class="demo">
+    <div class="d"><div class="t">Paso 1</div><h3>Creo mi cuenta y subo el extracto</h3><p>24 movimientos de noviembre en CSV, con montos a la colombiana.</p></div>
+    <div class="d"><div class="t">Paso 2</div><h3>Reglas y modelo categorizan</h3><p>21 salen por regla, 3 por el modelo y 1 queda por revisar.</p></div>
+    <div class="d"><div class="t">Paso 3</div><h3>Corrijo y veo mi cuadre</h3><p>La corrección queda como etiqueta para reentrenar.</p></div>
+  </div>
+  <div class="csv">
+    <div class="r h"><span>Fecha</span><span>Descripción del banco</span><span>Valor</span><span>Categoría</span><span>Fuente</span></div>
+    <div class="r"><span>05/11/2026</span><span>COMPRA EN EXITO CALI 4521</span><span>− 185.400</span><span class="cat">Mercado</span><span class="src">Regla</span></div>
+    <div class="r"><span>03/11/2026</span><span>IMPTO GOBIERNO 4X1000</span><span>− 1.200</span><span class="cat">Comisiones e int.</span><span class="src">Regla</span></div>
+    <div class="r"><span>08/11/2026</span><span>COMPRA INTL NETFLIX.COM</span><span>− 44.900</span><span class="cat">Suscripciones</span><span class="src">Regla</span></div>
+    <div class="r"><span>25/11/2026</span><span>GITHUB INC</span><span>− 16.000</span><span class="cat">Suscripciones</span><span class="src">Modelo · 0,98</span></div>
+    <div class="r"><span>22/11/2026</span><span>GALERIA ALAMEDA PUESTO 23</span><span>− 42.000</span><span class="cat">Restaurantes</span><span class="rev">Modelo · 0,41 · revisar</span></div>
+  </div>
+  <div class="foot"><span>Salida real del Sprint 1 con data/ejemplos/extracto_ahorros_noviembre.csv</span><span>Lukas</span></div>
+</section>
+
+<!-- 6 -->
+<section class="s">
+  <div class="n">6</div>
+  <h2>Estado actual: entrando a alpha</h2>
+  <div class="bar">
+    <div class="done">0–30 % · Idea y exploración</div>
+    <div class="on">30–70 % · Alpha</div>
+    <div>70–90 % · Beta</div>
+    <div>Producción</div>
+    <span class="pin">Lukas hoy ↓ ya funciona fuera de Jupyter</span>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Hecho</h3>
+      <ul>
+        <li>Problema, segmento y modelo de negocio (BMC y Data Innovation Board)</li>
+        <li>MVP, backlog priorizado y plan de sprints de una semana</li>
+        <li>Arquitectura y marca</li>
+        <li>Sprint 1: categorizador híbrido con MLflow, API, app de cuentas y extractos, 69 pruebas y CI</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Siguientes sprints</h3>
+      <ul>
+        <li>Sprint 2: deudas, plan de pago y patrimonio</li>
+        <li>Sprint 3: comercios colombianos y reentrenamiento con correcciones</li>
+        <li>Sprint 4: monitoreo, drift y Docker</li>
+        <li>En paralelo: 15 entrevistas y preventa del plan fundador</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Etapas según las "reglas callejeras" del curso: si solo funciona en Jupyter, no está en beta</span><span>Lukas</span></div>
+</section>
+
+<!-- 7 -->
+<section class="s">
+  <div class="n">7</div>
+  <h2>Gana con suscripciones, no con tus datos</h2>
+  <div class="plans">
+    <div class="plan"><div class="p">Gratis</div><div class="price">$ 0</div><div class="per">para siempre</div><p>Cuentas, deudas, patrimonio y una importación al mes.</p></div>
+    <div class="plan pro"><div class="p green">Premium</div><div class="price">$ 14.900</div><div class="per">al mes · $ 129.000 al año</div><p>Plan para salir de deudas, importaciones ilimitadas y avisos.</p></div>
+    <div class="plan"><div class="p">Fundador</div><div class="price">$ 99.000</div><div class="per">al año · preventa con cupos</div><p>Todo Premium para las primeras personas.</p></div>
+  </div>
+  <div class="nums">
+    <div><b>157</b>suscriptores cubren los costos del producto</div>
+    <div><b>8.500</b>suscriptores si paga 1 de cada 1.000 personas con tarjeta</div>
+    <div><b>0</b>venta de datos o publicidad: la confianza es el producto</div>
+  </div>
+  <div class="foot"><span>Precios propuestos para validar · referencia: Bolsio cobra $ 15.000 al mes en Colombia</span><span>Lukas</span></div>
+</section>
+
+<!-- 8 -->
+<section class="s">
+  <div class="n">8</div>
+  <h2>Todo está documentado en el repositorio</h2>
+  <div class="docs">
+    <div>Backlog y plan de sprints<code>docs/backlog.md · docs/sprints.md</code></div>
+    <div>Arquitectura<code>docs/arquitectura.md</code></div>
+    <div>Requisitos y especificación<code>docs/requisitos.md</code></div>
+    <div>Instalación y uso<code>README.md · docs/instalacion.md</code></div>
+    <div>Pruebas<code>docs/pruebas.md · tests/</code></div>
+    <div>BMC y Data Innovation Board<code>docs/negocio/</code></div>
+    <div>Misión, visión, OKR y KPI<code>docs/negocio/estrategia.md</code></div>
+    <div>Artículo (secciones iniciales)<code>docs/articulo/</code></div>
+    <div>Experimentos y modelos<code>MLflow · mlflow ui</code></div>
+  </div>
+  <div class="mv">
+    <div><h3>Misión</h3><p>Que cada persona en Colombia sepa cuánto tiene y cuánto debe de verdad, y salga de deudas pagando menos intereses.</p></div>
+    <div><h3>Lo que pido</h3><p>Personas con tarjeta de crédito que quieran probar Lukas y contarme cómo llevan hoy sus deudas.</p></div>
+  </div>
+  <div class="foot"><span>Repositorio en GitHub: lukas</span><span>Lukas</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+# Configuración del entrenamiento del categorizador (Sprint 1)
+
+datos:
+  # Fuente por defecto: dataset público en Hugging Face (licencia MIT).
+  hf_dataset: DoDataThings/us-bank-transaction-categories-v2
+  # Copia local de los datos descargados (no se versiona en git).
+  ruta_cache: data/raw/transacciones_hf.parquet
+  # Muestra pequeña versionada en el repo para pruebas y CI.
+  ruta_muestra: data/muestra/transacciones_muestra.csv
+  # Conjunto de evaluación con descripciones al estilo colombiano.
+  ruta_evaluacion_co: data/evaluacion/conjunto_co.csv
+  min_filas_por_categoria: 50
+
+division:
+  prueba: 0.15
+  validacion: 0.15
+  semilla: 42
+
+mlflow:
+  experimento: lukas-categorizador
+  modelo_registrado: lukas-categorizador
+  alias_produccion: champion
+
+# Puerta de calidad: el modelo solo pasa a producción si cumple todo esto.
+puerta_calidad:
+  f1_macro_min: 0.85
+  # Latencia de predicción de un lote de 100 descripciones, en milisegundos.
+  latencia_p95_ms_max: 200
+
+# Confianza mínima del modelo; por debajo, el movimiento queda "por revisar".
+umbral_confianza: 0.55
+
+# Modelos candidatos. Todos se entrenan y se comparan en MLflow.
+candidatos:
+  - nombre: nb_palabras
+    descripcion: Línea base. Conteo de palabras y Naive Bayes complementario
+  - nombre: lr_palabras
+    descripcion: TF-IDF de palabras (1 y 2 gramas) y regresión logística
+  - nombre: lr_caracteres
+    descripcion: TF-IDF de n-gramas de caracteres (2 a 5) y regresión logística
+  - nombre: svm_palabras
+    descripcion: TF-IDF de palabras y SVM lineal calibrada

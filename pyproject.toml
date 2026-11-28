@@ -1,0 +1,21 @@
+[project]
+name = "lukas"
+version = "0.1.0"
+description = "App de finanzas personales para Colombia: cuánto tienes, cuánto debes y en qué orden pagar."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning", "ignore::UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+# B008: FastAPI declara File(...) y Query(...) en los argumentos por diseño.
+ignore = ["B008"]

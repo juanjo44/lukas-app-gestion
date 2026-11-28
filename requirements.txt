@@ -1,0 +1,25 @@
+# Versiones probadas con Python 3.12 y 3.13 (noviembre de 2026)
+
+# Modelo y MLOps
+scikit-learn==1.9.1
+pandas==3.0.5
+numpy==2.5.3
+pyarrow==26.0.1
+mlflow==3.18.0
+matplotlib==3.11.2
+pyyaml==6.0.3
+requests==2.34.2
+
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+python-multipart==0.0.32
+
+# Interfaz
+streamlit==1.67.0
+
+# Pruebas
+pytest==9.1.1
+httpx==0.28.1
+ruff==0.17.6

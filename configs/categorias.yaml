@@ -1,0 +1,61 @@
+# Taxonomía de Lukas (Sprint 1)
+# Cada categoría de Lukas viene de una categoría del dataset público
+# DoDataThings/us-bank-transaction-categories-v2 (17 categorías, licencia MIT).
+# "Pago de deudas" y "Comisiones e intereses" son claves para Lukas:
+# alimentan el plan para salir de deudas del Sprint 2.
+
+categorias:
+  - nombre: Ingresos
+    origen: Income
+    descripcion: Nómina, honorarios, reembolsos y otros ingresos
+  - nombre: Mercado
+    origen: Groceries
+    descripcion: Supermercados, tiendas de barrio y galerías
+  - nombre: Restaurantes
+    origen: Restaurants
+    descripcion: Restaurantes, cafés y domicilios de comida
+  - nombre: Transporte
+    origen: Transportation
+    descripcion: Apps de transporte, gasolina, peajes, parqueaderos y transporte público
+  - nombre: Vivienda
+    origen: Rent
+    descripcion: Arriendo y administración
+  - nombre: Servicios
+    origen: Utilities
+    descripcion: Energía, agua, gas, internet y celular
+  - nombre: Suscripciones
+    origen: Subscription
+    descripcion: Streaming, software y membresías digitales
+  - nombre: Compras
+    origen: Shopping
+    descripcion: Almacenes, tiendas en línea y compras generales
+  - nombre: Entretenimiento
+    origen: Entertainment
+    descripcion: Cine, conciertos, eventos y juegos
+  - nombre: Salud
+    origen: Healthcare
+    descripcion: Droguerías, citas médicas, odontología y laboratorios
+  - nombre: Seguros
+    origen: Insurance
+    descripcion: Seguros de vida, vehículo, hogar y SOAT
+  - nombre: Educación
+    origen: Education
+    descripcion: Universidad, cursos y plataformas de aprendizaje
+  - nombre: Cuidado personal
+    origen: Personal Care
+    descripcion: Peluquería, gimnasio, belleza y bienestar
+  - nombre: Viajes
+    origen: Travel
+    descripcion: Tiquetes aéreos, hoteles y alojamiento
+  - nombre: Transferencias
+    origen: Transfer
+    descripcion: Transferencias entre cuentas o a otras personas, y retiros en cajero
+  - nombre: Pago de deudas
+    origen: Mortgage
+    descripcion: Pagos de tarjeta de crédito, créditos de consumo, vivienda y libranza
+  - nombre: Comisiones e intereses
+    origen: Fees
+    descripcion: Cuota de manejo, intereses, 4x1000 y otros cargos del banco
+
+# Categoría que se usa cuando no hay regla ni modelo disponible.
+sin_categoria: Sin categoría

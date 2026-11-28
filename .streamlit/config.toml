@@ -1,0 +1,24 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#0A7A50"
+backgroundColor = "#F1F5F1"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0E2A20"
+borderColor = "#C6D8CC"
+font = "Archivo, sans-serif"
+headingFont = "Archivo, sans-serif"
+
+[[theme.fontFaces]]
+family = "Archivo"
+url = "app/static/archivo-latin-wdth-normal.woff2"
+style = "normal"
+weight = "100 900"

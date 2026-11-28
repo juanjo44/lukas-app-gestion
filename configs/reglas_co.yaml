@@ -1,0 +1,338 @@
+# Diccionario de comercios y conceptos colombianos (Sprint 1)
+#
+# Lukas aplica primero estas reglas y usa el modelo solo cuando ninguna coincide.
+# Así funciona el plan de la startup: "primero reglas, luego modelo".
+#
+# Cómo funciona:
+# - El texto se normaliza: minúsculas, sin tildes y sin signos (Éxito → exito,
+#   APPLE.COM/BILL → apple com bill).
+# - Cada patrón se busca como palabra o frase completa ("ara" no coincide con "para").
+# - Las reglas se evalúan en el orden de este archivo y gana la primera que coincide.
+#   Por eso las frases más específicas van primero (p. ej. "uber eats" antes de "uber").
+# - "signo" es opcional: credito (entra plata, valor > 0) o debito (sale plata, valor < 0).
+#
+# Para agregar un comercio: añade el patrón en minúsculas y sin tildes, y corre
+# `pytest tests/test_reglas.py`.
+
+reglas:
+  - categoria: Pago de deudas
+    patrones:
+      - pago tarjeta
+      - pago tarjeta credito
+      - pago tc
+      - pago tdc
+      - abono tarjeta
+      - pago credito
+      - abono credito
+      - cuota credito
+      - pago obligacion
+      - libranza
+      - credito hipotecario
+      - credito de vivienda
+      - leasing habitacional
+      - icetex
+      - addi
+      - sistecredito
+
+  - categoria: Ingresos
+    signo: credito
+    patrones:
+      - nomina
+      - pago nomina
+      - abono nomina
+      - salario
+      - sueldo
+      - honorarios
+      - prima
+      - cesantias
+      - rendimientos
+      - abono intereses
+      - intereses ganados
+      - reembolso
+      - devolucion
+
+  - categoria: Comisiones e intereses
+    patrones:
+      - cuota de manejo
+      - cuota manejo
+      - intereses
+      - interes corriente
+      - interes de mora
+      - intereses de mora
+      - 4x1000
+      - 4 x 1000
+      - gmf
+      - gravamen
+      - impuesto gobierno
+      - impto gobierno
+      - comision
+      - iva comision
+      - costo transaccion
+      - retefuente
+
+  - categoria: Restaurantes
+    patrones:
+      - uber eats
+      - didi food
+      - rappi
+      - ifood
+      - crepes
+      - el corral
+      - frisby
+      - kfc
+      - mcdonalds
+      - mcdonald
+      - mc donalds
+      - burger king
+      - juan valdez
+      - tostao
+      - oma
+      - presto
+      - qbano
+      - jenos pizza
+      - dominos
+      - starbucks
+      - subway
+      - archies
+      - kokoriko
+      - la brasa roja
+      - pan pa ya
+      - restaurante
+      - panaderia
+
+  - categoria: Suscripciones
+    patrones:
+      - netflix
+      - spotify
+      - disney plus
+      - disneyplus
+      - hbo
+      - prime video
+      - amazon prime
+      - youtube premium
+      - google one
+      - icloud
+      - apple com bill
+      - chatgpt
+      - openai
+      - claude ai
+      - anthropic
+      - crunchyroll
+      - paramount
+      - deezer
+      - canva
+      - microsoft 365
+      - adobe
+      - dropbox
+
+  - categoria: Mercado
+    patrones:
+      - exito
+      - almacenes exito
+      - carulla
+      - tiendas d1
+      - d1
+      - tiendas ara
+      - ara
+      - olimpica
+      - jumbo
+      - makro
+      - pricesmart
+      - surtimax
+      - super inter
+      - mercamio
+      - isimo
+      - zapatoca
+      - mercaldas
+      - supermercado
+      - minimercado
+      - fruver
+
+  - categoria: Transporte
+    patrones:
+      - uber
+      - didi
+      - cabify
+      - indriver
+      - indrive
+      - picap
+      - terpel
+      - primax
+      - texaco
+      - biomax
+      - mobil
+      - peaje
+      - flypass
+      - gopass
+      - parqueadero
+      - parking
+      - transmilenio
+      - tullave
+      - tu llave
+      - metro de medellin
+      - civica
+      - recarga mio
+      - metrocali
+      - sitp
+      - estacion de servicio
+
+  - categoria: Servicios
+    patrones:
+      - emcali
+      - epm
+      - celsia
+      - enel
+      - codensa
+      - vanti
+      - gases de occidente
+      - gas natural
+      - acueducto
+      - air e
+      - afinia
+      - claro
+      - movistar
+      - tigo
+      - une
+      - etb
+      - wom
+      - directv
+
+  - categoria: Compras
+    patrones:
+      - falabella
+      - homecenter
+      - alkosto
+      - ktronix
+      - mercadolibre
+      - mercado libre
+      - mercado pago
+      - amazon
+      - temu
+      - shein
+      - dollarcity
+      - miniso
+      - arturo calle
+      - studio f
+      - koaj
+      - zara
+      - panamericana
+      - flamingo
+      - decathlon
+      - ishop
+      - mac center
+      - pepe ganga
+      - easy
+
+  - categoria: Entretenimiento
+    patrones:
+      - cine colombia
+      - cinemark
+      - procinal
+      - cinepolis
+      - royal films
+      - tuboleta
+      - eticket
+      - taquilla live
+      - playstation
+      - xbox
+      - steam
+      - nintendo
+
+  - categoria: Salud
+    patrones:
+      - drogueria
+      - cruz verde
+      - farmatodo
+      - la rebaja
+      - pasteur
+      - colsanitas
+      - sanitas
+      - medicina prepagada
+      - clinica
+      - hospital
+      - laboratorio
+      - odontologia
+      - optica
+      - imbanaco
+      - valle del lili
+
+  - categoria: Seguros
+    patrones:
+      - seguros bolivar
+      - seguros sura
+      - sura seguros
+      - allianz
+      - mapfre
+      - axa colpatria
+      - liberty seguros
+      - soat
+      - seguro
+      - poliza
+
+  - categoria: Educación
+    patrones:
+      - universidad
+      - uao
+      - javeriana
+      - icesi
+      - univalle
+      - colegio
+      - matricula
+      - platzi
+      - coursera
+      - udemy
+      - edx
+      - duolingo
+
+  - categoria: Cuidado personal
+    patrones:
+      - peluqueria
+      - barberia
+      - spa
+      - smart fit
+      - smartfit
+      - bodytech
+      - gimnasio
+      - gym
+      - sephora
+      - yanbal
+      - esika
+      - natura
+
+  - categoria: Viajes
+    patrones:
+      - avianca
+      - latam
+      - wingo
+      - jetsmart
+      - satena
+      - booking
+      - airbnb
+      - despegar
+      - expedia
+      - decameron
+      - hotel
+
+  - categoria: Vivienda
+    patrones:
+      - arriendo
+      - arrendamiento
+      - administracion
+      - conjunto residencial
+      - propiedad horizontal
+      - inmobiliaria
+
+  - categoria: Transferencias
+    patrones:
+      - transferencia
+      - transf
+      - nequi
+      - daviplata
+      - bre b
+      - breb
+      - transfiya
+      - retiro cajero
+      - retiro atm
+      - retiro
+      - giro
+      - envio
