@@ -68,7 +68,7 @@ Una historia está hecha cuando:
 | HU-04 | Como Camila, quiero ver una vista previa categorizada antes de guardar para confirmar que está bien | La vista previa no guarda nada y muestra categoría, confianza y fuente | M | 3 | S1 | ✅ |
 | HU-05 | Como Camila, quiero poder subir el mismo extracto dos veces sin duplicar movimientos | Huella por cuenta, fecha, descripción, valor y ocurrencia; movimientos idénticos el mismo día se respetan | M | 3 | S1 | ✅ |
 | HU-16 | Como Camila, quiero subir el archivo tal como lo descarga mi banco (Bancolombia, Davivienda, Nequi) | Plantillas por banco detectadas automáticamente; probadas con extractos reales anonimizados | M | 8 | S3 | ⏳ |
-| HU-21 | Como Camila, quiero subir el extracto en PDF porque es lo que me llega al correo | Lectura de PDF de al menos 2 bancos con ≥ 95 % de filas correctas | S | 13 | S5 | ⏳ |
+| HU-21 | Como Camila, quiero subir el extracto en PDF porque es lo que me llega al correo | Un modelo local (Ollama) extrae fecha, descripción y valor por página; F1 ≥ 0,90 en los extractos de prueba y luego en PDF reales de 2 bancos | M | 13 | S1+ | 🔄 Lectura con LLM local integrada en la API y la app; falta validar con PDF reales |
 
 ### Épica E4 · Deudas y plan de pago (la cuña de Lukas)
 
@@ -87,6 +87,7 @@ Una historia está hecha cuando:
 |---|---|---|---|---|---|---|
 | TEC-03 | API con FastAPI para categorizar, cuentas, extractos y movimientos | Documentación OpenAPI en `/docs`; validación con Pydantic; si no hay modelo, responde solo con reglas | M | 5 | S1 | ✅ |
 | TEC-04 | Pruebas automáticas e integración continua | Pruebas unitarias, de integración y de API; GitHub Actions corre ruff, pytest y un entrenamiento de humo | M | 5 | S1 | ✅ |
+| TEC-17 | Trazas de las llamadas al LLM en MLflow (prompt, respuesta, tokens, latencia) | Cada llamada a Ollama es un span `LLM` dentro de una traza `extraer_movimientos_pdf` | M | 3 | S1+ | ✅ |
 | TEC-16 | Registro de predicciones para monitoreo | Tabla `predicciones` con categoría, confianza, fuente y versión del modelo; endpoint `/monitoreo` | M | 2 | S1 | ✅ |
 | TEC-09 | Contenedores con Docker Compose (MLflow, API, interfaz) | `docker compose up` levanta todo; el modelo se carga desde el registro | M | 5 | S4 | ⏳ |
 | TEC-10 | Métricas de Prometheus y tablero en Grafana | Latencia, volumen, confianza media, cobertura de reglas y tasa de corrección | M | 5 | S4 | ⏳ |
@@ -137,6 +138,7 @@ Cada experimento queda registrado en MLflow (experimento `lukas-categorizador`) 
 | EXP-06 | Validación externa con descripciones reales (520 filas del dataset de Surge AI, mapeadas a la taxonomía de Lukas) | Exactitud ≥ 80 % en las categorías comparables | S3 | ⏳ |
 | EXP-07 | Embeddings multilingües (sentence-transformers) superan a TF-IDF en descripciones en español | +5 puntos en el conjunto CO con latencia p95 ≤ 200 ms | S4 | ⏳ |
 | EXP-08 | Un LLM de respaldo para baja confianza sube la exactitud a un costo aceptable | ≥ 90 % en el conjunto CO con costo ≤ $20 COP por cada 1.000 movimientos | Alpha | ⏳ |
+| EXP-09 | Un modelo local pequeño (≤ 4B, cabe en 6 GB de VRAM) extrae bien los movimientos de un PDF | F1 ≥ 0,90 en los 9 extractos de prueba; comparar qwen3.5:4b, gemma3:4b y llama3.2:3b | S1+ | 🔄 Código y conjunto listos ([llmops.md](llmops.md)); falta correr en la GPU |
 | EXP-N1 | Las personas con deudas pagan por un plan para salir de ellas | 10 preventas fundador después de 15 entrevistas | S6 | ⏳ |
 
 ## 3. Spikes

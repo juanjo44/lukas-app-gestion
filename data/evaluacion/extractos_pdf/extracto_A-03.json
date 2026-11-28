@@ -1,0 +1,177 @@
+{
+  "codigo": "A-03",
+  "plantilla": "A-ahorros",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-10-01",
+      "descripcion": "UDEMY ONLINE COURSES",
+      "valor": -76000
+    },
+    {
+      "fecha": "2026-10-02",
+      "descripcion": "SEGUROS BOLIVAR VIDA",
+      "valor": -71800
+    },
+    {
+      "fecha": "2026-10-03",
+      "descripcion": "RECARGA MIO TARJETA",
+      "valor": -12500
+    },
+    {
+      "fecha": "2026-10-03",
+      "descripcion": "UBER *EATS",
+      "valor": -32900
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "TIGO UNE INTERNET",
+      "valor": -115600
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "AIRBNB * HMXYZ",
+      "valor": -304400
+    },
+    {
+      "fecha": "2026-10-05",
+      "descripcion": "ABONO INTERESES AHORROS",
+      "valor": 1300
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "COSTO CHEQUERA",
+      "valor": -40800
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "PRICESMART CALI",
+      "valor": -288900
+    },
+    {
+      "fecha": "2026-10-08",
+      "descripcion": "OLIMPICA S A SAO 12",
+      "valor": -136600
+    },
+    {
+      "fecha": "2026-10-08",
+      "descripcion": "COMPRA INTL NETFLIX.COM",
+      "valor": -37100
+    },
+    {
+      "fecha": "2026-10-09",
+      "descripcion": "FALABELLA DE COLOMBIA",
+      "valor": -230600
+    },
+    {
+      "fecha": "2026-10-09",
+      "descripcion": "AMAZON PRIME",
+      "valor": -14300
+    },
+    {
+      "fecha": "2026-10-10",
+      "descripcion": "EL CORRAL GOURMET",
+      "valor": -32600
+    },
+    {
+      "fecha": "2026-10-11",
+      "descripcion": "CAFE DE LA PLAZA",
+      "valor": -8900
+    },
+    {
+      "fecha": "2026-10-14",
+      "descripcion": "PAGO NOMINA ACME SAS",
+      "valor": 4093000
+    },
+    {
+      "fecha": "2026-10-14",
+      "descripcion": "RAPPI*RESTAURANTES",
+      "valor": -46600
+    },
+    {
+      "fecha": "2026-10-16",
+      "descripcion": "CREPES Y WAFFLES PALMETTO",
+      "valor": -64300
+    },
+    {
+      "fecha": "2026-10-17",
+      "descripcion": "UBER *TRIP",
+      "valor": -22900
+    },
+    {
+      "fecha": "2026-10-17",
+      "descripcion": "CLINICA IMBANACO COPAGO",
+      "valor": -55000
+    },
+    {
+      "fecha": "2026-10-18",
+      "descripcion": "PAGO ICETEX",
+      "valor": -518400
+    },
+    {
+      "fecha": "2026-10-19",
+      "descripcion": "ACADEMIA DE INGLES SMART",
+      "valor": -294300
+    },
+    {
+      "fecha": "2026-10-21",
+      "descripcion": "CONSIGNACION EFECTIVO",
+      "valor": 511500
+    },
+    {
+      "fecha": "2026-10-22",
+      "descripcion": "INSTITUTO DE IDIOMAS COLOMBO AMERICANO",
+      "valor": -335000
+    },
+    {
+      "fecha": "2026-10-23",
+      "descripcion": "PAGO TC MASTERCARD",
+      "valor": -1290900
+    },
+    {
+      "fecha": "2026-10-24",
+      "descripcion": "GMF 4X1000",
+      "valor": -1200
+    },
+    {
+      "fecha": "2026-10-24",
+      "descripcion": "PARQUE DEL CAFE TAQUILLA",
+      "valor": -61100
+    },
+    {
+      "fecha": "2026-10-25",
+      "descripcion": "PELUQUERIA ESTILOS",
+      "valor": -21800
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "MERCAMIO CIUDAD JARDIN",
+      "valor": -140300
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "TRANSF A CTA AHORROS 4589",
+      "valor": -374400
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "PRIMA DE SERVICIOS",
+      "valor": 2450700
+    },
+    {
+      "fecha": "2026-10-31",
+      "descripcion": "ABONO INTERESES AHORROS",
+      "valor": 1400
+    },
+    {
+      "fecha": "2026-10-31",
+      "descripcion": "GALERIA ALAMEDA PUESTO 23",
+      "valor": -54900
+    },
+    {
+      "fecha": "2026-10-31",
+      "descripcion": "BODYTECH",
+      "valor": -151800
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+# Extracción de movimientos desde extractos en PDF con modelos locales (Ollama)
+
+ollama:
+  url: http://localhost:11434
+  timeout_segundos: 300
+
+# Los tres modelos que se comparan. Todos caben en una GPU de 6 GB (RTX 3060 de portátil).
+# think: false apaga el "razonamiento" en modelos que lo tienen (más rápido);
+# en modelos sin razonamiento no se envía (Ollama respondería con error).
+modelos:
+  - nombre: qwen3.5:4b
+    familia: Qwen (Alibaba)
+    think: false
+  - nombre: gemma3:4b
+    familia: Gemma (Google)
+    think: null
+  - nombre: llama3.2:3b
+    familia: Llama (Meta)
+    think: null
+
+# Modelo que usa la app para leer PDF. Cámbialo por el ganador de la comparación
+# (o define la variable de entorno LUKAS_LLM_MODELO).
+modelo_por_defecto: qwen3.5:4b
+
+opciones:
+  temperature: 0
+  seed: 42
+  num_ctx: 8192
+
+# Reintentos si la respuesta no es un JSON válido con el esquema esperado.
+reintentos_json: 1
+
+evaluacion:
+  ruta: data/evaluacion/extractos_pdf
+  # Dos descripciones se consideran la misma si su similitud es al menos este valor (0 a 1).
+  similitud_descripcion: 0.6
+
+mlflow:
+  experimento: lukas-extraccion-llm
+  # Trazas de los PDF que se leen desde la app.
+  experimento_api: lukas-api-llm

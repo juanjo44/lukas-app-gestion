@@ -1,0 +1,57 @@
+{
+  "codigo": "C-01",
+  "plantilla": "C-tarjeta",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "MATRICULA COLEGIO",
+      "valor": -556800
+    },
+    {
+      "fecha": "2026-09-21",
+      "descripcion": "SURA SEGUROS AUTO",
+      "valor": -156400
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "FALABELLA DE COLOMBIA",
+      "valor": -227100
+    },
+    {
+      "fecha": "2026-09-26",
+      "descripcion": "RAPPI*RESTAURANTES",
+      "valor": -51600
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "PIQUETEADERO DONA ROSA",
+      "valor": -33600
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "PAGO RECIBIDO GRACIAS",
+      "valor": 850000
+    },
+    {
+      "fecha": "2026-10-03",
+      "descripcion": "LATAM AIRLINES COLOMBIA",
+      "valor": -465100
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "MINIMERCADO LA ESQUINA",
+      "valor": -14200
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "INTERESES CORRIENTES",
+      "valor": -115000
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "CUOTA DE MANEJO",
+      "valor": -24900
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "codigo": "C-02",
+  "plantilla": "C-tarjeta",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "AMORTIZACION PRESTAMO",
+      "valor": -630400
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "STARBUCKS CHIPICHAPE",
+      "valor": -19100
+    },
+    {
+      "fecha": "2026-09-23",
+      "descripcion": "TUBOLETA CONCIERTO",
+      "valor": -217500
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "APPLE.COM/BILL",
+      "valor": -18100
+    },
+    {
+      "fecha": "2026-09-26",
+      "descripcion": "UNAS Y ESTILO",
+      "valor": -48100
+    },
+    {
+      "fecha": "2026-09-27",
+      "descripcion": "FRUVER LA COSECHA",
+      "valor": -29900
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "PAGO RECIBIDO GRACIAS",
+      "valor": 850000
+    },
+    {
+      "fecha": "2026-10-01",
+      "descripcion": "SURTIFRUVER DE LA SABANA",
+      "valor": -48000
+    },
+    {
+      "fecha": "2026-10-01",
+      "descripcion": "NOTION LABS INC",
+      "valor": -39200
+    },
+    {
+      "fecha": "2026-10-02",
+      "descripcion": "BODYTECH",
+      "valor": -205700
+    },
+    {
+      "fecha": "2026-10-02",
+      "descripcion": "MONTALLANTAS EL CHINO",
+      "valor": -17700
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "SOAT AXA COLPATRIA",
+      "valor": -617600
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "COURSERA",
+      "valor": -261300
+    },
+    {
+      "fecha": "2026-10-10",
+      "descripcion": "TIENDAS D1 SAS CALI",
+      "valor": -55300
+    },
+    {
+      "fecha": "2026-10-11",
+      "descripcion": "JUAN VALDEZ CAFE",
+      "valor": -11500
+    },
+    {
+      "fecha": "2026-10-12",
+      "descripcion": "COMPRA EN ARA LA FLORA",
+      "valor": -47700
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "INTERESES CORRIENTES",
+      "valor": -96000
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "CUOTA DE MANEJO",
+      "valor": -24900
+    }
+  ]
+}

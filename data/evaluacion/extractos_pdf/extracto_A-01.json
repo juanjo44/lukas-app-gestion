@@ -1,0 +1,57 @@
+{
+  "codigo": "A-01",
+  "plantilla": "A-ahorros",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "ABONO NOMINA",
+      "valor": 1958000
+    },
+    {
+      "fecha": "2026-10-05",
+      "descripcion": "MERCAMIO CIUDAD JARDIN",
+      "valor": -127900
+    },
+    {
+      "fecha": "2026-10-12",
+      "descripcion": "PRIMA DE SERVICIOS",
+      "valor": 2816400
+    },
+    {
+      "fecha": "2026-10-12",
+      "descripcion": "IMPTO GOBIERNO 4X1000",
+      "valor": -2000
+    },
+    {
+      "fecha": "2026-10-13",
+      "descripcion": "GITHUB INC",
+      "valor": -11700
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "DIDI MOBILITY COLOMBIA",
+      "valor": -15400
+    },
+    {
+      "fecha": "2026-10-16",
+      "descripcion": "CREPES Y WAFFLES PALMETTO",
+      "valor": -98900
+    },
+    {
+      "fecha": "2026-10-16",
+      "descripcion": "PAGO ARRIENDO APTO 502",
+      "valor": -1316600
+    },
+    {
+      "fecha": "2026-10-21",
+      "descripcion": "CONSIGNACION EFECTIVO",
+      "valor": 614800
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "ALLIANZ SEGUROS",
+      "valor": -198500
+    }
+  ]
+}

@@ -41,7 +41,7 @@ En 2030, ser en Latinoamérica la app de confianza para salir de deudas: la que 
 |---|---|---|
 | KR3.1 Reentrenar y promover con un solo comando, solo si mejora | Sí | ✅ |
 | KR3.2 Tablero de monitoreo y alerta de drift funcionando | Sí | Registro de predicciones y `/monitoreo` |
-| KR3.3 Builds de `main` en verde | 100 % | 100 % (69 pruebas) |
+| KR3.3 Builds de `main` en verde | 100 % | 100 % (86 pruebas) |
 
 ### O4 · Cerrar bien el curso
 

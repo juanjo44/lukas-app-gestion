@@ -1,0 +1,97 @@
+{
+  "codigo": "A-02",
+  "plantilla": "A-ahorros",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-10-02",
+      "descripcion": "DIDI MOBILITY COLOMBIA",
+      "valor": -17100
+    },
+    {
+      "fecha": "2026-10-03",
+      "descripcion": "GMF 4X1000",
+      "valor": -1800
+    },
+    {
+      "fecha": "2026-10-06",
+      "descripcion": "MCDONALD'S UNICENTRO",
+      "valor": -32300
+    },
+    {
+      "fecha": "2026-10-06",
+      "descripcion": "INMOBILIARIA ARRIENDOS CALI",
+      "valor": -1642900
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "DEVOLUCION COMPRA FALABELLA",
+      "valor": 95400
+    },
+    {
+      "fecha": "2026-10-09",
+      "descripcion": "DISNEYPLUS",
+      "valor": -27800
+    },
+    {
+      "fecha": "2026-10-13",
+      "descripcion": "NOTION LABS INC",
+      "valor": -44800
+    },
+    {
+      "fecha": "2026-10-18",
+      "descripcion": "CLARO COLOMBIA POSTPAGO",
+      "valor": -45500
+    },
+    {
+      "fecha": "2026-10-18",
+      "descripcion": "HOTEL DECAMERON",
+      "valor": -1488300
+    },
+    {
+      "fecha": "2026-10-18",
+      "descripcion": "MERCAMIO CIUDAD JARDIN",
+      "valor": -147800
+    },
+    {
+      "fecha": "2026-10-20",
+      "descripcion": "TRANSFERENCIA DESDE DAVIPLATA",
+      "valor": 194800
+    },
+    {
+      "fecha": "2026-10-21",
+      "descripcion": "TEATRO MUNICIPAL CALI",
+      "valor": -74100
+    },
+    {
+      "fecha": "2026-10-23",
+      "descripcion": "INSTITUTO DE IDIOMAS COLOMBO AMERICANO",
+      "valor": -266100
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "ABONO NOMINA",
+      "valor": 2018000
+    },
+    {
+      "fecha": "2026-10-26",
+      "descripcion": "AMAZON PRIME",
+      "valor": -19600
+    },
+    {
+      "fecha": "2026-10-27",
+      "descripcion": "LABORATORIO CLINICO",
+      "valor": -48700
+    },
+    {
+      "fecha": "2026-10-28",
+      "descripcion": "SMART FIT CALI",
+      "valor": -71800
+    },
+    {
+      "fecha": "2026-10-31",
+      "descripcion": "ADDI PAGO CUOTA",
+      "valor": -103600
+    }
+  ]
+}

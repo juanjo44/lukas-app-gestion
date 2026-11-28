@@ -52,7 +52,9 @@ En paralelo a S2, S3 y S4 corren las **15 entrevistas** de validación (5 por sp
 
 - F1 macro en prueba: **0,9985** con `lr_caracteres` (puerta: ≥ 0,85). Latencia p95: 4,8 ms por lote de 100.
 - Conjunto colombiano (151 descripciones): modelo solo **36,4 %**, sistema híbrido **79,5 %**, reglas con 100 % de precisión y 71,5 % de cobertura.
-- 69 pruebas automáticas pasando; ruff sin observaciones.
+- 69 pruebas automáticas al cierre del sprint (86 con el incremento de LLMOps); ruff sin observaciones.
+
+**Incremento del 28 de noviembre: LLMOps.** Lectura de extractos en PDF con tres modelos locales de Ollama (qwen3.5:4b, gemma3:4b y llama3.2:3b), comparados en MLflow con 9 extractos ficticios y 186 movimientos; cada llamada queda como traza. Integrado en la API y en la app. 17 pruebas nuevas con un Ollama simulado (86 en total). Detalle en [llmops.md](llmops.md).
 
 **Retrospectiva**
 

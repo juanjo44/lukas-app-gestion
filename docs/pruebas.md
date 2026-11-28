@@ -19,16 +19,15 @@ Este documento cubre dos cosas distintas: las **pruebas del software** (¿hace l
 
 **Criterio de salida del sprint:** todas las pruebas en verde, ruff sin observaciones y el modelo final aprobado por la puerta de calidad.
 
-## 2. Resultados de las pruebas del software (26 de noviembre de 2026)
+## 2. Resultados de las pruebas del software (28 de noviembre de 2026)
 
 ```
 $ pytest
-.....................................................................    [100%]
-69 passed in 20.17s
+86 passed in 35.50s
 
 $ ruff check . && ruff format --check .
 All checks passed!
-37 files already formatted
+47 files already formatted
 ```
 
 | Archivo | Pruebas | Cubre | Resultado |
@@ -38,7 +37,8 @@ All checks passed!
 | `test_ml.py` | 14 | Contrato de datos, traducción y duplicados, huella, división sin fugas, categorizador con y sin modelo, puerta de calidad, registro y promoción | ✅ 14/14 |
 | `test_api.py` | 8 | Salud, modo solo reglas, categorizar, validación, flujo completo (vista previa, guardar, reimportar, corregir, resumen), errores, cuadre | ✅ 8/8 |
 | `test_db.py` | 7 | Saldos, tipo inválido, duplicados y ocurrencias, cuadre, correcciones, resumen, cuenta inexistente | ✅ 7/7 |
-| **Total** | **69** | | **✅ 69/69** |
+| `test_llm.py` | 17 | Lectura de PDF, respuestas tolerantes, métricas, extracción perfecta en las 3 plantillas, reintento, parámetro `think`, errores de Ollama, runs y trazas en MLflow, PDF desde la API (con un Ollama simulado) | ✅ 17/17 |
+| **Total** | **86** | | **✅ 86/86** |
 
 **Trazabilidad con los requisitos**
 
@@ -152,7 +152,11 @@ Con la muestra del repo (2.040 filas) el mejor modelo logra F1 macro 0,840 y la 
 
 ![API](img/api_docs.png)
 
-## 5. Pendiente para los siguientes sprints
+## 5. Extracción de PDF con modelos de lenguaje
+
+El plan, las métricas y la tabla de resultados están en [llmops.md](llmops.md). La comparación de los tres modelos se corre en una GPU local con `python -m lukas.llm.comparar`; las pruebas automáticas usan un Ollama simulado.
+
+## 6. Pendiente para los siguientes sprints
 
 - Conjunto colombiano **real** de al menos 300 movimientos, anonimizado, con testers (S3).
 - Prueba de usabilidad con 5 personas (S3).

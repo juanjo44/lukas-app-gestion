@@ -1,0 +1,97 @@
+{
+  "codigo": "B-02",
+  "plantilla": "B-corriente",
+  "periodo": "2026-09",
+  "movimientos": [
+    {
+      "fecha": "2026-09-03",
+      "descripcion": "STEAMGAMES.COM 4259522985",
+      "valor": -42800
+    },
+    {
+      "fecha": "2026-09-06",
+      "descripcion": "CUOTA DE MANEJO TARJETA",
+      "valor": -24500
+    },
+    {
+      "fecha": "2026-09-09",
+      "descripcion": "RETIRO CAJERO BANCOLOMBIA",
+      "valor": -185700
+    },
+    {
+      "fecha": "2026-09-09",
+      "descripcion": "EL CORRAL GOURMET",
+      "valor": -63500
+    },
+    {
+      "fecha": "2026-09-10",
+      "descripcion": "PIQUETEADERO DONA ROSA",
+      "valor": -24000
+    },
+    {
+      "fecha": "2026-09-13",
+      "descripcion": "ABONO PAGO PROVEEDORES EMPRESA SAS",
+      "valor": 1866600
+    },
+    {
+      "fecha": "2026-09-14",
+      "descripcion": "VANTI GAS NATURAL",
+      "valor": -44500
+    },
+    {
+      "fecha": "2026-09-15",
+      "descripcion": "UNAS Y ESTILO",
+      "valor": -32500
+    },
+    {
+      "fecha": "2026-09-16",
+      "descripcion": "AMAZON MKTPLACE PMTS",
+      "valor": -82400
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "OLIMPICA S A SAO 12",
+      "valor": -95700
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "EL CORRAL GOURMET",
+      "valor": -69300
+    },
+    {
+      "fecha": "2026-09-23",
+      "descripcion": "SPOTIFY P12345",
+      "valor": -30900
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "ABONO NOMINA",
+      "valor": 3512100
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "SOAT AXA COLPATRIA",
+      "valor": -471100
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "BONIFICACION ANUAL",
+      "valor": 1276500
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "TRANSFERENCIA A NEQUI",
+      "valor": -181500
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "PAGO ARRIENDO APTO 502",
+      "valor": -1983900
+    },
+    {
+      "fecha": "2026-09-30",
+      "descripcion": "SOAT AXA COLPATRIA",
+      "valor": -573400
+    }
+  ]
+}

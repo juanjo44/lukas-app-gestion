@@ -1,0 +1,57 @@
+{
+  "codigo": "B-01",
+  "plantilla": "B-corriente",
+  "periodo": "2026-09",
+  "movimientos": [
+    {
+      "fecha": "2026-09-01",
+      "descripcion": "EDS TERPEL LA PASOANCHO",
+      "valor": -99100
+    },
+    {
+      "fecha": "2026-09-07",
+      "descripcion": "CABIFY",
+      "valor": -14600
+    },
+    {
+      "fecha": "2026-09-10",
+      "descripcion": "PAGO PSE EMCALI EICE ESP",
+      "valor": -190200
+    },
+    {
+      "fecha": "2026-09-10",
+      "descripcion": "SURA SEGUROS AUTO",
+      "valor": -263100
+    },
+    {
+      "fecha": "2026-09-13",
+      "descripcion": "PAGO LEASING VEHICULO",
+      "valor": -1397600
+    },
+    {
+      "fecha": "2026-09-14",
+      "descripcion": "IVA COMISION",
+      "valor": -1900
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "PAGO TARJETA CREDITO VISA",
+      "valor": -830200
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "INMOBILIARIA ARRIENDOS CALI",
+      "valor": -1734800
+    },
+    {
+      "fecha": "2026-09-29",
+      "descripcion": "TRANSFERENCIA DESDE DAVIPLATA",
+      "valor": 140800
+    },
+    {
+      "fecha": "2026-09-30",
+      "descripcion": "HONORARIOS CONSULTORIA",
+      "valor": 1414500
+    }
+  ]
+}
