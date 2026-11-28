@@ -49,7 +49,7 @@ Antes de empezar, deja abiertas tres pestañas: la app en **Importar extracto** 
 
 ## 6. Estado actual · 20 s
 
-> Según las reglas del curso, Lukas está entrando en alpha: ya funciona fuera de Jupyter, con API, app, 86 pruebas e integración continua. Y para los extractos en PDF comparé tres modelos locales con Ollama, trazados en MLflow, sin que los datos salgan del computador. Los siguientes sprints son las deudas, los comercios colombianos con datos reales y el monitoreo, y en paralelo voy a validar con 15 entrevistas.
+> Según las reglas del curso, Lukas está en alpha: ya funciona fuera de Jupyter. Van dos sprints: el categorizador con MLflow y el plan para salir de deudas, con Docker, PostgreSQL y 101 pruebas. Para los PDF comparé tres modelos locales con Ollama, trazados en MLflow. Sigue entrenar con extractos colombianos reales y el monitoreo, y en paralelo validar con 15 entrevistas.
 
 ## 7. Modelo de negocio · 15 s
 

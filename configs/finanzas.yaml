@@ -1,0 +1,12 @@
+# Parámetros financieros de Colombia que usa Lukas (Sprint 2)
+
+# Tasa de usura para crédito de consumo y ordinario (incluye tarjetas de crédito).
+# La Superintendencia Financiera la certifica cada mes: actualízala al inicio de cada mes.
+usura:
+  tasa_ea: 28.34
+  vigencia: noviembre de 2026
+  fuente: Superintendencia Financiera de Colombia, Resolución 1707 de 2026
+
+plan_pago:
+  # Si en este número de meses no se salda la deuda, el plan se reporta como "no alcanza".
+  max_meses: 600

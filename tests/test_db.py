@@ -2,8 +2,6 @@ from datetime import date
 
 import pytest
 
-from lukas.finanzas.db import Repositorio
-
 
 def _fila(dia, descripcion, valor, categoria="Mercado", fuente="regla"):
     return {
@@ -15,11 +13,6 @@ def _fila(dia, descripcion, valor, categoria="Mercado", fuente="regla"):
         "fuente": fuente,
         "requiere_revision": False,
     }
-
-
-@pytest.fixture
-def repo(tmp_path):
-    return Repositorio(tmp_path / "prueba.db")
 
 
 def test_crear_cuenta_y_saldo(repo):
@@ -45,7 +38,51 @@ def test_importar_dos_veces_no_duplica_pero_respeta_movimientos_repetidos(repo):
 def test_cuadre_separa_lo_que_tienes_y_lo_que_debes(repo):
     repo.crear_cuenta("Ahorros", "ahorros", None, 3_000_000)
     repo.crear_cuenta("Visa", "tarjeta_credito", None, -5_000_000)
-    assert repo.cuadre() == {"tienes": 3_000_000, "debes": -5_000_000, "neto": -2_000_000}
+    repo.crear_cuenta("CDT", "inversion", "Banco X", 1_000_000)
+    repo.crear_deuda(
+        {
+            "nombre": "Libre inversión",
+            "tipo": "libre_inversion",
+            "saldo": 2_000_000,
+            "tasa_ea": 20,
+            "cuota_minima": 150_000,
+        }
+    )
+    assert repo.cuadre() == {
+        "tienes": 3_000_000,
+        "inversiones": 1_000_000,
+        "debes_tarjetas": -5_000_000,
+        "debes_creditos": -2_000_000,
+        "debes": -7_000_000,
+        "neto": -3_000_000,
+    }
+
+
+def test_deuda_vinculada_a_tarjeta_toma_el_saldo_de_la_cuenta(repo):
+    visa = repo.crear_cuenta("Visa", "tarjeta_credito", None, -1_000_000)
+    deuda = repo.crear_deuda(
+        {"nombre": "Visa", "tipo": "tarjeta_credito", "cuenta_id": visa["id"], "tasa_ea": 28, "cuota_minima": 80_000}
+    )
+    assert deuda["saldo"] == 1_000_000
+    repo.importar(visa["id"], "t.csv", [_fila(3, "EXITO", -200_000)])
+    assert repo.obtener_deuda(deuda["id"])["saldo"] == 1_200_000
+    # la tarjeta vinculada no se cuenta dos veces en el cuadre
+    assert repo.cuadre()["debes"] == -1_200_000
+
+
+def test_deudas_validaciones(repo):
+    ahorro = repo.crear_cuenta("Ahorros", "ahorros", None, 0)
+    with pytest.raises(ValueError, match="tarjeta"):
+        repo.crear_deuda({"nombre": "X", "tipo": "otro", "cuenta_id": ahorro["id"], "tasa_ea": 10, "cuota_minima": 1})
+    with pytest.raises(LookupError):
+        repo.crear_deuda({"nombre": "X", "tipo": "otro", "cuenta_id": 999, "tasa_ea": 10, "cuota_minima": 1})
+    with pytest.raises(LookupError):
+        repo.eliminar_deuda(999)
+
+
+def test_estadisticas_de_predicciones_son_numeros(repo):
+    stats = repo.estadisticas_predicciones()
+    assert stats == {"total": 0, "cobertura_reglas": None, "confianza_media_modelo": None, "correcciones": 0}
 
 
 def test_correccion_queda_registrada_como_etiqueta(repo):

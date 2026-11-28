@@ -18,7 +18,8 @@ from starlette.concurrency import run_in_threadpool
 
 from lukas import __version__
 from lukas.api import esquemas as e
-from lukas.config import nombres_categorias, sin_categoria, tracking_uri
+from lukas.config import finanzas, nombres_categorias, sin_categoria, tracking_uri
+from lukas.finanzas import deudas as calc
 from lukas.finanzas.db import Repositorio
 from lukas.finanzas.extractos import ErrorExtracto, ResultadoLectura, leer_extracto
 from lukas.llm.extraccion import extraer_pdf
@@ -265,3 +266,70 @@ def resumen(
     mes: str | None = Query(None, pattern=r"^\d{4}-\d{2}$", examples=["2026-11"]),
 ) -> list[dict]:
     return _estado().repo.resumen_por_categoria(cuenta_id, mes)
+
+
+# Deudas y plan de pago (Sprint 2) ----------------------------------------------
+
+
+def _deuda_salida(d: dict) -> dict:
+    return d | {
+        "tasa_mensual": round(calc.tasa_mensual(d["tasa_ea"]) * 100, 4),
+        "interes_mes": round(calc.interes_mes(d["saldo"], d["tasa_ea"])),
+        "supera_usura": calc.supera_usura(d["tasa_ea"]),
+    }
+
+
+@app.get("/deudas", response_model=list[e.Deuda], tags=["deudas"])
+def listar_deudas() -> list[dict]:
+    return [_deuda_salida(d) for d in _estado().repo.listar_deudas()]
+
+
+@app.post("/deudas", response_model=e.Deuda, status_code=201, tags=["deudas"])
+def crear_deuda(deuda: e.DeudaEntrada) -> dict:
+    try:
+        return _deuda_salida(_estado().repo.crear_deuda(deuda.model_dump()))
+    except LookupError as ex:
+        raise HTTPException(404, str(ex)) from ex
+    except ValueError as ex:
+        raise HTTPException(422, str(ex)) from ex
+
+
+@app.delete("/deudas/{deuda_id}", status_code=204, tags=["deudas"])
+def eliminar_deuda(deuda_id: int) -> None:
+    try:
+        _estado().repo.eliminar_deuda(deuda_id)
+    except LookupError as ex:
+        raise HTTPException(404, str(ex)) from ex
+
+
+@app.get("/deudas/resumen", response_model=e.ResumenDeudas, tags=["deudas"])
+def resumen_deudas() -> dict:
+    lista = [_deuda_salida(d) for d in _estado().repo.listar_deudas()]
+    usura = finanzas()["usura"]
+    return {
+        "deuda_total": sum(d["saldo"] for d in lista),
+        "intereses_mes": sum(d["interes_mes"] for d in lista),
+        "cuotas_minimas": sum(d["cuota_minima"] for d in lista if d["saldo"] > 0),
+        "usura_ea": usura["tasa_ea"],
+        "usura_vigencia": usura["vigencia"],
+        "deudas": lista,
+    }
+
+
+@app.post("/plan-pago", response_model=e.RespuestaPlan, tags=["deudas"])
+def plan_pago(solicitud: e.SolicitudPlan) -> dict:
+    lista = _estado().repo.listar_deudas()
+    plan = [calc.DeudaPlan(d["id"], d["nombre"], d["saldo"], d["tasa_ea"], d["cuota_minima"]) for d in lista]
+    if not any(d.saldo > 0 for d in plan):
+        raise HTTPException(422, "No tienes deudas con saldo. Registra tus tarjetas y créditos primero.")
+    try:
+        r = calc.comparar(plan, solicitud.pago_mensual)
+    except calc.PlanInvalido as ex:
+        raise HTTPException(422, str(ex)) from ex
+    return {
+        "pago_mensual": solicitud.pago_mensual,
+        "minimo_requerido": r["minimo_requerido"],
+        **{nombre: vars(res) for nombre, res in r["resultados"].items()},
+        "diferencia_intereses_bola_vs_avalancha": r["diferencia_intereses_bola_vs_avalancha"],
+        "ahorro_avalancha_vs_minimos": r["ahorro_avalancha_vs_minimos"],
+    }

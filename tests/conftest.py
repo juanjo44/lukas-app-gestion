@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+
 import pandas as pd
 import pytest
 
@@ -12,6 +14,24 @@ def entorno_aislado(tmp_path, monkeypatch):
     monkeypatch.setenv("LUKAS_DB_PATH", str(tmp_path / "lukas.db"))
     monkeypatch.setenv("MLFLOW_TRACKING_URI", f"sqlite:///{tmp_path / 'mlflow.db'}")
     monkeypatch.delenv("LUKAS_MODELO_URI", raising=False)
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+
+BACKENDS = ["sqlite"] + (["postgres"] if os.getenv("LUKAS_TEST_POSTGRES_URL") else [])
+
+
+@pytest.fixture(params=BACKENDS)
+def repo(request, tmp_path):
+    """Repositorio vacío en SQLite y, si se define LUKAS_TEST_POSTGRES_URL, también en PostgreSQL."""
+    from lukas.finanzas.db import Repositorio, metadata
+
+    if request.param == "sqlite":
+        return Repositorio(tmp_path / "prueba.db")
+    url = os.environ["LUKAS_TEST_POSTGRES_URL"]
+    r = Repositorio(url)
+    metadata.drop_all(r.motor)
+    metadata.create_all(r.motor)
+    return r
 
 
 @pytest.fixture(scope="session")

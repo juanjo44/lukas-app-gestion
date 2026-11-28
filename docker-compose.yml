@@ -1,0 +1,126 @@
+# Lukas con Docker Compose
+#
+#   docker compose up -d --build                 # base de datos, MLflow, API y app
+#   docker compose --profile entrenar run --rm entrenar   # entrena y registra el categorizador
+#   docker compose --profile ollama up -d ollama           # (opcional) Ollama en un contenedor con GPU
+#
+# App: http://localhost:8501 · API: http://localhost:8000/docs · MLflow: http://localhost:5000
+
+name: lukas
+
+x-app: &app
+  build: .
+  image: lukas-app:latest
+  restart: unless-stopped
+  # Las variables ${...} se toman del archivo .env si existe (ver .env.example).
+  environment: &app-env
+    DATABASE_URL: postgresql+psycopg://lukas:${POSTGRES_PASSWORD:-lukas}@db:5432/lukas
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    LUKAS_OLLAMA_URL: ${LUKAS_OLLAMA_URL:-http://host.docker.internal:11434}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lukas
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-lukas}
+      POSTGRES_DB: lukas
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-mlflow.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lukas -d lukas"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mlflow:
+    <<: *app
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql+psycopg://lukas:${POSTGRES_PASSWORD:-lukas}@db:5432/mlflow
+      --artifacts-destination /data/mlartifacts
+      --serve-artifacts
+      --allowed-hosts mlflow,mlflow:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlartifacts:/data/mlartifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  entrenar:
+    <<: *app
+    restart: "no"
+    command: python -m lukas.ml.entrenar
+    profiles: ["entrenar"]
+    volumes:
+      - hfcache:/app/data/raw
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    command: uvicorn lukas.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/salud')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+  ui:
+    <<: *app
+    command: streamlit run ui/app.py --server.address 0.0.0.0 --server.port 8501 --server.headless true
+    environment:
+      LUKAS_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+  # Opcional: Ollama dentro de Docker con la GPU de NVIDIA (Docker Desktop con WSL 2 en Windows).
+  # Si lo usas, define LUKAS_OLLAMA_URL=http://ollama:11434 en .env y descarga los modelos con:
+  #   docker compose exec ollama ollama pull qwen3.5:4b
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  pgdata:
+  mlartifacts:
+  hfcache:
+  ollama:

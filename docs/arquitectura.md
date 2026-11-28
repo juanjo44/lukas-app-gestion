@@ -32,7 +32,7 @@ flowchart TB
     subgraph servidor["Servidor (local en el Sprint 1)"]
         api["API FastAPI<br/>lukas/api/main.py · :8000"]
         cat["Categorizador híbrido<br/>reglas + modelo"]
-        db[("SQLite<br/>data/lukas.db")]
+        db[("SQLite (local) o PostgreSQL (Docker)")]
     end
 
     subgraph mlops["MLOps"]
@@ -149,6 +149,7 @@ erDiagram
     CUENTAS ||--o{ IMPORTACIONES : recibe
     IMPORTACIONES ||--o{ MOVIMIENTOS : crea
     MOVIMIENTOS ||--o{ CORRECCIONES : genera
+    CUENTAS ||--o| DEUDAS : "tarjeta vinculada"
 
     CUENTAS {
         int id PK
@@ -184,6 +185,17 @@ erDiagram
         text categoria_nueva
         text fuente_anterior
     }
+    DEUDAS {
+        int id PK
+        int cuenta_id FK "opcional: tarjeta vinculada"
+        text nombre
+        text tipo "tarjeta_credito, libre_inversion, vehiculo, vivienda, libranza, educativo, otro"
+        int saldo "pesos; si hay cuenta vinculada sale de sus movimientos"
+        real tasa_ea "porcentaje efectivo anual"
+        int cuota_minima
+        int dia_corte
+        int dia_pago
+    }
     PREDICCIONES {
         int id PK
         text descripcion
@@ -207,10 +219,10 @@ lukas/
 │   ├── reglas.py       motor de reglas
 │   ├── ml/             datos, modelos, evaluación, entrenamiento y categorizador
 │   ├── llm/            lectura de PDF con Ollama, evaluación y comparación de modelos
-│   ├── finanzas/       lectura de extractos y base de datos
+│   ├── finanzas/       lectura de extractos, base de datos y cálculo de deudas
 │   └── api/            FastAPI y esquemas
 ├── ui/                 interfaz Streamlit
-├── tests/              86 pruebas (con un Ollama simulado)
+├── tests/              101 pruebas (111 con PostgreSQL)
 ├── scripts/            análisis del conjunto colombiano
 └── docs/               backlog, sprints, arquitectura, requisitos, pruebas, negocio, artículo y pitch
 ```
@@ -228,6 +240,8 @@ lukas/
 | 7 | Correcciones guardadas como etiquetas | Encuesta aparte | El uso normal genera datos colombianos reales para reentrenar (S3) |
 | 8 | La API funciona sin modelo (solo reglas) | Fallar al iniciar | Disponibilidad: una falla del registro no tumba la app |
 | 9 | Leer PDF con modelos de lenguaje locales en Ollama | Bedrock u otra API en la nube; reglas por banco | Los extractos no salen del computador y no cuesta por uso. Se comparan tres modelos que caben en 6 GB de VRAM ([llmops.md](llmops.md)) |
+| 11 | SQLAlchemy Core con SQL portable; SQLite por defecto y PostgreSQL con `DATABASE_URL` | Solo SQLite; ORM completo | Cero instalación para desarrollar y la misma base que se usaría en un servidor. Las pruebas de la base corren en los dos motores |
+| 12 | Una sola imagen de Docker para API, app, MLflow y entrenamiento | Una imagen por servicio | Menos mantenimiento y las mismas versiones en todos los servicios ([despliegue.md](despliegue.md)) |
 | 10 | Observabilidad de LLM con las trazas de MLflow | Langfuse | Un solo servidor para el modelo clásico y los LLM; Langfuse en local exige Postgres, ClickHouse, Redis y S3, y su nube recibiría datos bancarios |
 
 ## 9. Arquitectura objetivo (Sprint 4 y Beta)

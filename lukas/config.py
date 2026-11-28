@@ -53,3 +53,13 @@ def tracking_uri() -> str:
 
 def ruta_db() -> Path:
     return ruta(os.getenv("LUKAS_DB_PATH", "data/lukas.db"))
+
+
+def url_base_datos() -> str:
+    """Base de datos de la app. DATABASE_URL (PostgreSQL) tiene prioridad; si no, SQLite local."""
+    return os.getenv("DATABASE_URL") or f"sqlite:///{ruta_db()}"
+
+
+@lru_cache(maxsize=1)
+def finanzas() -> dict[str, Any]:
+    return _leer_yaml("finanzas.yaml")

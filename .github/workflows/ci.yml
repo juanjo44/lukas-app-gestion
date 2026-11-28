@@ -8,6 +8,23 @@ on:
 jobs:
   pruebas:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: lukas
+          POSTGRES_PASSWORD: lukas
+          POSTGRES_DB: lukas_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lukas -d lukas_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # Las pruebas de la base de datos corren en SQLite y también en PostgreSQL.
+      LUKAS_TEST_POSTGRES_URL: postgresql+psycopg://lukas:lukas@localhost:5432/lukas_test
     steps:
       - uses: actions/checkout@v4
 
@@ -29,3 +46,21 @@ jobs:
 
       - name: Entrenamiento de humo con la muestra del repo
         run: python -m lukas.ml.entrenar --fuente muestra --sin-registro
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validar docker-compose.yml
+        run: docker compose config -q
+
+      - name: Construir la imagen
+        run: docker build -t lukas-app:ci .
+
+      - name: Probar que la imagen arranca la API
+        run: |
+          docker run --rm -d --name lukas-api -p 8000:8000 lukas-app:ci
+          for i in $(seq 1 30); do curl -sf localhost:8000/salud && break; sleep 2; done
+          curl -sf localhost:8000/salud
+          docker stop lukas-api

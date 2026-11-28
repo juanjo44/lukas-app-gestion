@@ -20,9 +20,9 @@
 | Sprint | Fechas | Meta | Etapa |
 |---|---|---|---|
 | S1 | 23 – 28 nov 2026 | Del notebook a alpha: categorizador con MLOps y app mínima | 30 – 70 % |
-| S2 | 30 nov – 5 dic | Deudas, plan de pago y patrimonio | Alpha |
+| S2 | 28 nov – 5 dic | Deudas, plan de pago, patrimonio, Docker y PostgreSQL ✅ | Alpha |
 | S3 | 7 – 12 dic (8 dic festivo) | Comercios colombianos reales y reentrenamiento con correcciones | Alpha |
-| S4 | 14 – 19 dic | Monitoreo, drift y Docker | Alpha → Beta |
+| S4 | 14 – 19 dic | Monitoreo, drift y despliegue de prueba | Alpha → Beta |
 | — | 21 dic – 2 ene | Pausa de fin de año | |
 | S5 | 4 – 9 ene 2027 | Beta cerrada: cuentas de usuario, privacidad y despliegue | Beta |
 | S6 | 12 – 16 ene (11 ene festivo) | Preventa y medición de KPI | Beta |
@@ -62,24 +62,28 @@ En paralelo a S2, S3 y S4 corren las **15 entrevistas** de validación (5 por sp
 - A mejorar: el dataset público es sintético y de EE. UU.; las métricas del modelo son optimistas. Se necesita un conjunto de evaluación colombiano real.
 - Acción: en S3, recoger extractos anonimizados de los testers y medir con ellos.
 
-## Sprint 2 · 30 nov – 5 dic
+## Sprint 2 · 28 nov – 5 dic ✅ (adelantado)
 
 **Meta:** que Camila vea su deuda total y un plan para salir de deudas con el mes en que queda libre.
 
-| Historia | Puntos |
+| Entregado | Puntos |
 |---|---|
-| SPK-02 Cálculo de intereses en Colombia | (4 h) |
-| SPK-04 Revisión del contrato laboral | (externo) |
-| HU-10 Tarjetas con tasa, corte y pago | 5 |
+| SPK-02 Cálculo de intereses en Colombia (simplificación documentada) | (4 h) |
+| HU-10 Tarjetas con tasa, cuota, corte, pago y alerta de usura | 5 |
 | HU-11 Créditos | 5 |
 | HU-12 Deuda total e intereses del mes | 5 |
-| HU-13 Plan avalancha vs. bola de nieve | 8 |
+| HU-13 Plan avalancha vs. bola de nieve (y solo mínimos como referencia) | 8 |
 | HU-14 Mes libre de deudas e intereses ahorrados | 5 |
-| HU-15 Patrimonio neto | 3 |
-| NEG-01 5 entrevistas | 3 |
-| **Total** | **34** |
+| HU-15 Patrimonio neto con inversiones (sin historial) | 3 |
+| TEC-09 Docker Compose (adelantado del S4) | 5 |
+| TEC-12 PostgreSQL además de SQLite (adelantado del S4) | 5 |
+| **Total** | **41** |
 
-**Demo esperada:** Camila registra dos tarjetas y un crédito y ve que con la avalancha queda libre de deudas en el mes X y ahorra $Y frente a la bola de nieve.
+**Pendiente del sprint:** NEG-01 (5 entrevistas) y SPK-04 (revisión del contrato laboral), que no son de código.
+
+**Demo:** Camila registra su Visa (vinculada a la cuenta de la tarjeta), un crédito de libre inversión y la tarjeta de un almacén. Con $1.070.000 al mes queda libre de deudas en 16 meses con cualquiera de las dos estrategias; la avalancha paga $13.596 menos de intereses y la bola de nieve cierra la primera deuda en el mes 4 en lugar del 10. Frente a pagar solo mínimos, se ahorra $826.665 y 12 meses.
+
+**Resultado técnico:** 101 pruebas (111 con PostgreSQL), API con 18 endpoints, imagen de Docker única para todos los servicios.
 
 ## Sprint 3 · 7 – 12 dic
 
@@ -102,18 +106,18 @@ En paralelo a S2, S3 y S4 corren las **15 entrevistas** de validación (5 por sp
 
 ## Sprint 4 · 14 – 19 dic
 
-**Meta:** operar el modelo como un producto: contenedores, métricas, drift y alertas.
+**Meta:** operar el modelo como un producto: métricas, drift, alertas y un despliegue de prueba. Docker y PostgreSQL ya se adelantaron en el S2.
 
 | Historia | Puntos |
 |---|---|
-| TEC-09 Docker Compose | 5 |
 | TEC-10 Prometheus y Grafana | 5 |
 | TEC-11 Reporte de drift | 5 |
-| TEC-12 PostgreSQL | 5 |
+| TEC-14 Despliegue de prueba en un servidor (sin datos reales) | 5 |
+| HU-15 Historial mensual del patrimonio | 3 |
 | EXP-07 Embeddings multilingües | 5 |
 | ACA-04 Resultados y discusión del artículo | 5 |
 | NEG-01 5 entrevistas (total 15) | 3 |
-| **Total** | **33** |
+| **Total** | **31** |
 
 ## Sprint 5 · 4 – 9 ene 2027
 
