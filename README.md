@@ -97,6 +97,7 @@ python -m lukas.llm.comparar              # 4. comparación completa
 | [Docker y despliegue](docs/despliegue.md) | Docker Compose, base de datos y cómo subirlo a un servidor |
 | [LLMOps](docs/llmops.md) | Lectura de PDF con tres modelos locales de Ollama, comparación y trazas en MLflow |
 | [Business Model Canvas](docs/negocio/bmc.md) | Modelo de negocio y números |
+| [Plan de monetización](docs/negocio/monetizacion.md) | Planes y precios, fases, escenarios a 24 meses y canal de empresas |
 | [Data Innovation Board](docs/negocio/data-innovation-board.md) | Usuario, necesidades, datos, idea de datos, riesgos y tablero |
 | [Misión, visión, OKR y KPI](docs/negocio/estrategia.md) | Estrategia y métricas |
 | [Artículo científico](docs/articulo/articulo.md) | Resumen, introducción, estado del arte y metodología |
