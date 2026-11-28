@@ -83,10 +83,11 @@ El ganador es el de mayor F1; si empatan, el más rápido.
 4. Prueba rápida con 3 extractos y luego la comparación completa:
 
    ```bash
-   python -m lukas.ml.entrenar                # si aún no hay modelo de categorización
    python -m lukas.llm.comparar --limite 3
    python -m lukas.llm.comparar
    ```
+
+   Este comando **no** es el mismo que `python -m lukas.ml.entrenar`. Ese entrena el categorizador con 4 modelos clásicos y no usa Ollama (ver la tabla "Dos tareas de IA, dos comandos" en el [README](../README.md)). La comparación de Ollama no lo necesita; la app sí, para categorizar los movimientos que saca del PDF.
 
    La salida termina con una tabla por modelo y el ganador. También queda en `reportes/comparacion_llm.csv`.
 5. Abre MLflow (`mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000`):
