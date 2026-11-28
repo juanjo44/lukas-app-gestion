@@ -14,6 +14,10 @@ requests==2.34.2
 pdfplumber==0.11.10
 reportlab==5.0.1
 
+# Base de datos (SQLite viene con Python; PostgreSQL para Docker o un servidor)
+sqlalchemy==2.1.9
+psycopg[binary]==3.3.9
+
 # API
 fastapi==0.165.0
 uvicorn[standard]==0.54.0

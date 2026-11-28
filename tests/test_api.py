@@ -103,4 +103,5 @@ def test_correccion_con_categoria_invalida(cliente):
 def test_cuadre_con_tarjeta(cliente):
     _crear_cuenta(cliente, saldo_inicial=3_000_000)
     _crear_cuenta(cliente, nombre="Visa", tipo="tarjeta_credito", saldo_inicial=-5_000_000)
-    assert cliente.get("/cuadre").json() == {"tienes": 3_000_000, "debes": -5_000_000, "neto": -2_000_000}
+    cuadre = cliente.get("/cuadre").json()
+    assert (cuadre["tienes"], cuadre["debes"], cuadre["neto"]) == (3_000_000, -5_000_000, -2_000_000)

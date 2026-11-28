@@ -23,11 +23,14 @@ Este documento cubre dos cosas distintas: las **pruebas del software** (¿hace l
 
 ```
 $ pytest
-86 passed in 35.50s
+101 passed
+
+$ LUKAS_TEST_POSTGRES_URL=postgresql+psycopg://... pytest
+111 passed   # las 10 pruebas de la base de datos también en PostgreSQL 16
 
 $ ruff check . && ruff format --check .
 All checks passed!
-47 files already formatted
+50 files already formatted
 ```
 
 | Archivo | Pruebas | Cubre | Resultado |
@@ -36,9 +39,10 @@ All checks passed!
 | `test_texto_y_reglas.py` | 16 | Normalización, prefijo de signo, comercios conocidos, orden de las reglas (*Uber Eats* antes que *Uber*), palabra completa, signo, precisión y cobertura en el conjunto colombiano | ✅ 16/16 |
 | `test_ml.py` | 14 | Contrato de datos, traducción y duplicados, huella, división sin fugas, categorizador con y sin modelo, puerta de calidad, registro y promoción | ✅ 14/14 |
 | `test_api.py` | 8 | Salud, modo solo reglas, categorizar, validación, flujo completo (vista previa, guardar, reimportar, corregir, resumen), errores, cuadre | ✅ 8/8 |
-| `test_db.py` | 7 | Saldos, tipo inválido, duplicados y ocurrencias, cuadre, correcciones, resumen, cuenta inexistente | ✅ 7/7 |
+| `test_db.py` | 10 (×2 motores) | Saldos, tipo inválido, duplicados y ocurrencias, cuadre con inversiones y créditos, deuda vinculada a tarjeta, validaciones de deudas, correcciones, resumen, estadísticas | ✅ 10/10 en SQLite y en PostgreSQL |
+| `test_deudas.py` | 12 | Tasa mensual, amortización contra la fórmula, avalancha vs. bola de nieve, más pago termina antes, mes libre, pago insuficiente, mínimos que no cubren intereses, usura, API de deudas y plan | ✅ 12/12 |
 | `test_llm.py` | 17 | Lectura de PDF, respuestas tolerantes, métricas, extracción perfecta en las 3 plantillas, reintento, parámetro `think`, errores de Ollama, runs y trazas en MLflow, PDF desde la API (con un Ollama simulado) | ✅ 17/17 |
-| **Total** | **86** | | **✅ 86/86** |
+| **Total** | **101** (111 con PostgreSQL) | | **✅ 101/101** |
 
 **Trazabilidad con los requisitos**
 
@@ -143,12 +147,15 @@ Con la muestra del repo (2.040 filas) el mejor modelo logra F1 macro 0,840 y la 
 | HU-05 | Subir el mismo extracto otra vez: 0 nuevos, 24 duplicados; los dos *UBER \*TRIP* del 7 de noviembre se conservan | ✅ |
 | HU-07, HU-08 | *GALERIA ALAMEDA PUESTO 23* sale como Restaurantes (0,41) y por revisar; se corrige a Mercado y queda en `correcciones` | ✅ |
 | HU-09 | El resumen ordena las salidas por categoría | ✅ |
+| HU-10 a HU-14 | Visa vinculada a su cuenta, crédito de libre inversión y tarjeta de almacén; con $1.070.000 al mes: 16 meses con las dos estrategias, avalancha $13.596 más barata, bola de nieve cierra la primera deuda en el mes 4 (vs. 10), ahorro de $826.665 frente a solo mínimos | ✅ |
 
 ![Resumen](img/app_resumen.png)
 
 ![Importar extracto](img/app_importar.png)
 
 ![Movimientos](img/app_movimientos.png)
+
+![Deudas y plan de pago](img/app_deudas.png)
 
 ![API](img/api_docs.png)
 

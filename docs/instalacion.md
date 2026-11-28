@@ -2,6 +2,10 @@
 
 Probado con **Python 3.12 y 3.13** en Linux. Los comandos funcionan igual en macOS; en Windows cambia solo la activación del entorno virtual.
 
+## 0. Atajo con Docker
+
+Si tienes Docker Desktop, todo (PostgreSQL, MLflow, API y app) se levanta con `docker compose up -d --build`. Ver [despliegue.md](despliegue.md). El resto de esta guía es para correrlo sin Docker.
+
 ## 1. Requisitos
 
 - Python 3.12 o 3.13 ([python.org](https://www.python.org/downloads/)).
@@ -37,7 +41,7 @@ Comprueba que todo quedó bien:
 pytest
 ```
 
-Deben pasar las 86 pruebas en unos 40 segundos.
+Deben pasar las 101 pruebas en unos 40 segundos.
 
 ## 3. Qué comando usar
 
@@ -121,7 +125,8 @@ Abre <http://localhost:8501>.
 3. Repite con "Visa Oro" y `data/ejemplos/extracto_tarjeta_noviembre.csv` (este usa columnas de débito y crédito).
 4. **Movimientos:** activa "Solo por revisar", cambia *GALERIA ALAMEDA PUESTO 23* a **Mercado** y guarda. Esa corrección queda como etiqueta para reentrenar.
 5. **Resumen:** mira el cuadre y en qué se fue la plata.
-6. En MLflow, muestra el run `final-lr_caracteres` y la versión con alias `@champion`.
+6. **Deudas:** registra la Visa vinculada a su cuenta (tasa 27,9 %, cuota 420.000), un crédito de libre inversión (8.500.000 al 19,5 %, cuota 380.000) y una tarjeta de almacén (950.000 al 23,5 %, cuota 90.000). Con 1.070.000 al mes mira el plan: avalancha frente a bola de nieve y el mes en que quedas libre de deudas.
+7. En MLflow, muestra el run `final-lr_caracteres` y la versión con alias `@champion`.
 
 ## 7.1 Leer extractos en PDF (opcional, requiere Ollama)
 
@@ -134,7 +139,8 @@ Copia `.env.example` y ajusta si lo necesitas:
 | Variable | Valor por defecto | Para qué |
 |---|---|---|
 | `MLFLOW_TRACKING_URI` | `sqlite:///<repo>/mlflow.db` | Dónde guarda y busca MLflow |
-| `LUKAS_DB_PATH` | `data/lukas.db` | Base de datos de cuentas y movimientos |
+| `LUKAS_DB_PATH` | `data/lukas.db` | Base de datos SQLite de cuentas, movimientos y deudas |
+| `DATABASE_URL` | vacío | Si se define (p. ej. `postgresql+psycopg://...`), reemplaza a SQLite |
 | `LUKAS_MODELO_URI` | `models:/lukas-categorizador@champion` | Modelo que carga la API |
 | `LUKAS_API_URL` | `http://localhost:8000` | API que usa la interfaz |
 | `HF_TOKEN` | vacío | Token de Hugging Face (el dataset es público, no hace falta) |

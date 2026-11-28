@@ -8,26 +8,30 @@ Proyecto del curso **Gestión de Proyecto en IA y Ciencia de Datos**, Maestría 
 
 ![Resumen de la app](docs/img/app_resumen.png)
 
-## Estado: Sprint 1 terminado (alpha técnica)
+## Estado: Sprint 2 terminado (alpha)
 
 | Qué | Resultado |
 |---|---|
 | Categorizador híbrido: 270 reglas de comercios colombianos + modelo de texto | ✅ |
 | Pipeline de entrenamiento con MLflow, puerta de calidad y registro `@champion` | ✅ F1 macro 0,9985 en prueba |
 | Desempeño en descripciones colombianas | Modelo solo 36,4 % · **híbrido 79,5 %** |
-| API FastAPI (categorizar, cuentas, extractos, movimientos, monitoreo) | ✅ 13 endpoints |
+| API FastAPI (categorizar, cuentas, extractos, movimientos, deudas, plan de pago, monitoreo) | ✅ 18 endpoints |
 | App Streamlit: cuentas, importar CSV con vista previa, corregir categorías, cuadre | ✅ |
 | Lectura de extractos en PDF con 3 modelos locales (Ollama) comparados y trazados en MLflow | ✅ código y conjunto de prueba; [resultados en tu GPU](docs/llmops.md#7-resultados) |
-| Pruebas y CI | ✅ 86 pruebas, ruff, GitHub Actions |
+| Sprint 2: deudas, plan avalancha vs. bola de nieve, mes libre de deudas, intereses ahorrados y patrimonio | ✅ |
+| Docker Compose (PostgreSQL, MLflow, API y app) y soporte de PostgreSQL | ✅ [despliegue.md](docs/despliegue.md) |
+| Pruebas y CI | ✅ 101 pruebas (111 con PostgreSQL), ruff, GitHub Actions con build de Docker |
 
-Siguiente: **Sprint 2**, deudas y plan para salir de deudas. Ver el [plan por sprints](docs/sprints.md).
+Siguiente: **Sprint 3**, extractos colombianos reales y reentrenamiento con correcciones. Ver el [plan por sprints](docs/sprints.md).
 
 ## Arranque rápido
+
+Con Docker: `docker compose up -d --build` y luego `docker compose --profile entrenar run --rm entrenar` ([guía](docs/despliegue.md)). Sin Docker:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest                                    # 86 pruebas
+pytest                                    # 101 pruebas
 python -m lukas.ml.entrenar               # entrena y registra el modelo en MLflow
 uvicorn lukas.api.main:app --reload       # API en http://localhost:8000/docs
 streamlit run ui/app.py                   # app en http://localhost:8501
@@ -53,6 +57,8 @@ flowchart LR
 ```
 
 El modelo se entrena con el dataset público [`DoDataThings/us-bank-transaction-categories-v2`](https://huggingface.co/datasets/DoDataThings/us-bank-transaction-categories-v2) (MIT). Como ese dataset es de EE. UU., Lukas aplica primero reglas de comercios y conceptos colombianos (Éxito, D1, Emcali, Nequi, 4x1000, cuota de manejo…) y usa el modelo para el resto. Detalle en [arquitectura](docs/arquitectura.md).
+
+![Plan para salir de deudas](docs/img/app_deudas.png)
 
 ## Dos tareas de IA, dos comandos
 
@@ -87,7 +93,8 @@ python -m lukas.llm.comparar              # 4. comparación completa
 | [Arquitectura](docs/arquitectura.md) | Contexto, contenedores, categorizador, ciclo MLOps, datos y decisiones |
 | [Requisitos y especificación](docs/requisitos.md) | Requisitos funcionales y no funcionales, API, formato de extractos y modelo |
 | [Instalación y uso](docs/instalacion.md) | Paso a paso, demo y problemas frecuentes |
-| [Plan y resultados de pruebas](docs/pruebas.md) | 86 pruebas, evaluación del modelo y del conjunto colombiano |
+| [Plan y resultados de pruebas](docs/pruebas.md) | 101 pruebas, evaluación del modelo y del conjunto colombiano |
+| [Docker y despliegue](docs/despliegue.md) | Docker Compose, base de datos y cómo subirlo a un servidor |
 | [LLMOps](docs/llmops.md) | Lectura de PDF con tres modelos locales de Ollama, comparación y trazas en MLflow |
 | [Business Model Canvas](docs/negocio/bmc.md) | Modelo de negocio y números |
 | [Data Innovation Board](docs/negocio/data-innovation-board.md) | Usuario, necesidades, datos, idea de datos, riesgos y tablero |

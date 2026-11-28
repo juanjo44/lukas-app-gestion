@@ -58,7 +58,7 @@ Una historia está hecha cuando:
 | HU-01 | Como Camila, quiero crear mis cuentas (ahorros, corriente, tarjeta, billetera, efectivo) para ver todo en un solo lugar | Nombre, tipo, entidad y saldo inicial; en tarjetas la deuda se registra en negativo | M | 3 | S1 | ✅ |
 | HU-02 | Como Camila, quiero ver cuánto tengo, cuánto debo y la diferencia para saber dónde estoy parada | El cuadre suma cuentas y billeteras (tienes), tarjetas (debes) y el neto; los saldos incluyen los movimientos importados | M | 3 | S1 | ✅ |
 | HU-09 | Como Camila, quiero ver en qué se me fue la plata para decidir dónde recortar | Gráfico de salidas por categoría, de mayor a menor, filtrable por cuenta y mes (API) | M | 2 | S1 | ✅ |
-| HU-15 | Como Camila, quiero ver mi patrimonio neto (cuentas + inversiones − deudas) para medir mi progreso | Incluye créditos e inversiones; historial mensual | S | 3 | S2 | ⏳ |
+| HU-15 | Como Camila, quiero ver mi patrimonio neto (cuentas + inversiones − deudas) para medir mi progreso | Incluye créditos e inversiones (nuevo tipo de cuenta); historial mensual | S | 3 | S2 | ✅ Patrimonio actual; el historial mensual pasa a S3 |
 
 ### Épica E3 · Importación de extractos
 
@@ -74,11 +74,11 @@ Una historia está hecha cuando:
 
 | ID | Historia | Criterios de aceptación | Prior. | Pts | Sprint | Estado |
 |---|---|---|---|---|---|---|
-| HU-10 | Como Camila, quiero registrar mis tarjetas con cupo, tasa E.A., fecha de corte y fecha de pago | Valida que la tasa no supere la usura vigente; convierte E.A. a mensual vencida | M | 5 | S2 | ⏳ |
-| HU-11 | Como Camila, quiero registrar mis créditos con saldo, cuota, tasa y plazo | Calcula el saldo proyectado mes a mes | M | 5 | S2 | ⏳ |
-| HU-12 | Como Camila, quiero ver mi deuda total y cuánto pago de intereses al mes | Suma por producto y total; intereses del mes estimados con la tasa registrada | M | 5 | S2 | ⏳ |
-| HU-13 | Como Camila, quiero un plan para salir de deudas que me diga en qué orden pagar | Compara avalancha (mayor tasa primero) y bola de nieve (menor saldo primero) con el mismo pago mensual | M | 8 | S2 | ⏳ |
-| HU-14 | Como Camila, quiero saber en qué mes quedo libre de deudas y cuánto me ahorro en intereses | Mes libre de deudas e intereses totales por estrategia; diferencia entre ambas | M | 5 | S2 | ⏳ |
+| HU-10 | Como Camila, quiero registrar mis tarjetas con tasa E.A., cuota mínima, fecha de corte y fecha de pago | Alerta si la tasa supera la usura vigente (28,34 % E.A., noviembre de 2026); convierte E.A. a mensual vencida; la tarjeta se puede vincular a su cuenta para que el saldo salga de los movimientos | M | 5 | S2 | ✅ |
+| HU-11 | Como Camila, quiero registrar mis créditos con saldo, cuota, tasa y plazo | Calcula el saldo proyectado mes a mes | M | 5 | S2 | ✅ |
+| HU-12 | Como Camila, quiero ver mi deuda total y cuánto pago de intereses al mes | Suma por producto y total; intereses del mes estimados con la tasa registrada | M | 5 | S2 | ✅ |
+| HU-13 | Como Camila, quiero un plan para salir de deudas que me diga en qué orden pagar | Compara avalancha (mayor tasa primero) y bola de nieve (menor saldo primero) con el mismo pago mensual, y solo mínimos como referencia | M | 8 | S2 | ✅ |
+| HU-14 | Como Camila, quiero saber en qué mes quedo libre de deudas y cuánto me ahorro en intereses | Mes libre de deudas e intereses totales por estrategia; diferencia entre ambas y ahorro frente a pagar solo mínimos | M | 5 | S2 | ✅ |
 | HU-20 | Como Camila, quiero un aviso antes de la fecha de pago para no pagar mora | Correo 3 días antes; en Premium, también por WhatsApp | S | 5 | S5 | ⏳ |
 
 ### Épica E5 · Operación, monitoreo y despliegue
@@ -89,10 +89,10 @@ Una historia está hecha cuando:
 | TEC-04 | Pruebas automáticas e integración continua | Pruebas unitarias, de integración y de API; GitHub Actions corre ruff, pytest y un entrenamiento de humo | M | 5 | S1 | ✅ |
 | TEC-17 | Trazas de las llamadas al LLM en MLflow (prompt, respuesta, tokens, latencia) | Cada llamada a Ollama es un span `LLM` dentro de una traza `extraer_movimientos_pdf` | M | 3 | S1+ | ✅ |
 | TEC-16 | Registro de predicciones para monitoreo | Tabla `predicciones` con categoría, confianza, fuente y versión del modelo; endpoint `/monitoreo` | M | 2 | S1 | ✅ |
-| TEC-09 | Contenedores con Docker Compose (MLflow, API, interfaz) | `docker compose up` levanta todo; el modelo se carga desde el registro | M | 5 | S4 | ⏳ |
+| TEC-09 | Contenedores con Docker Compose (MLflow, API, interfaz, PostgreSQL) | `docker compose up` levanta todo; el modelo se carga desde el registro; la imagen se construye en CI | M | 5 | S2 | ✅ Adelantado del S4 ([despliegue.md](despliegue.md)) |
 | TEC-10 | Métricas de Prometheus y tablero en Grafana | Latencia, volumen, confianza media, cobertura de reglas y tasa de corrección | M | 5 | S4 | ⏳ |
 | TEC-11 | Reporte de drift | Compara la distribución de confianza y de categorías de la última semana contra la de referencia (PSI); alerta si PSI > 0,2 | M | 5 | S4 | ⏳ |
-| TEC-12 | Migrar de SQLite a PostgreSQL | Mismas pruebas pasando contra PostgreSQL | S | 5 | S4 | ⏳ |
+| TEC-12 | Soportar PostgreSQL además de SQLite | Mismas pruebas pasando contra PostgreSQL (SQLAlchemy, `DATABASE_URL`) | S | 5 | S2 | ✅ Adelantado del S4 |
 | TEC-14 | Desplegar la versión beta en la nube | URL pública con HTTPS; copias de seguridad diarias | M | 5 | S5 | ⏳ |
 
 ### Épica E6 · Privacidad, seguridad y cumplimiento
@@ -146,6 +146,6 @@ Cada experimento queda registrado en MLflow (experimento `lukas-categorizador`) 
 | ID | Pregunta | Tiempo | Sprint | Estado |
 |---|---|---|---|---|
 | SPK-01 | ¿Cómo se ven los CSV y PDF reales de Bancolombia, Davivienda, Nequi y Daviplata? | 4 h | S2 | ⏳ |
-| SPK-02 | ¿Cómo calculan los bancos los intereses de tarjeta en Colombia (tasa E.A., compras a cuotas, pago mínimo)? | 4 h | S2 | ⏳ |
+| SPK-02 | ¿Cómo calculan los bancos los intereses de tarjeta en Colombia (tasa E.A., compras a cuotas, pago mínimo)? | 4 h | S2 | ✅ Se usa tasa mensual equivalente sobre el saldo y cuota mínima fija; el cálculo por compra y por día queda documentado como simplificación |
 | SPK-03 | ¿Qué exige el Decreto 0368 de 2026 (finanzas abiertas) a un tercero no vigilado y cuándo aplicaría a Lukas? | 3 h | S5 | ⏳ |
 | SPK-04 | ¿Qué cláusulas del contrato laboral afectan a Lukas (exclusividad, propiedad intelectual)? | Revisión con abogado | S2 | ⏳ |

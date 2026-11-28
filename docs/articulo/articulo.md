@@ -130,7 +130,7 @@ El ciclo se implementa con MLflow 3.18, FastAPI y GitHub Actions:
 - **Promoción.** El modelo registrado recibe el alias `@champion` solo si iguala o supera al modelo actual evaluado en el mismo conjunto de prueba, lo que evita regresiones.
 - **Servicio.** La API carga `models:/lukas-categorizador@champion`, permite recargarlo sin reiniciar y sigue funcionando con reglas si el modelo no está disponible.
 - **Monitoreo.** Cada predicción se guarda con su categoría, confianza, fuente y versión del modelo; junto con las correcciones, permiten calcular la cobertura de reglas, la confianza media y la tasa de corrección, y en el Sprint 4 el drift mediante el índice de estabilidad poblacional.
-- **Integración continua.** Cada cambio ejecuta análisis de estilo, 86 pruebas automáticas (unitarias, de integración del pipeline y de la API) y un entrenamiento de humo.
+- **Integración continua.** Cada cambio ejecuta análisis de estilo, 101 pruebas automáticas (unitarias, de integración del pipeline y de la API) y un entrenamiento de humo.
 
 ### 3.8 Extracción de extractos en PDF con modelos de lenguaje locales
 

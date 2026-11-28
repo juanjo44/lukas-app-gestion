@@ -8,6 +8,8 @@ Lukas es una app de finanzas personales para Colombia que muestra **cuánto tien
 
 **Fuera del alcance del Sprint 1:** usuarios y autenticación, deudas con tasas y plan de pago (S2), extractos en PDF, conexión con bancos, despliegue en la nube.
 
+**Agregado en el Sprint 2:** deudas, plan para salir de deudas, patrimonio con inversiones, Docker Compose y soporte de PostgreSQL. Las reglas del plan de pago están en la sección 10.
+
 ## 2. Usuarios
 
 | Usuario | Descripción | Necesidad principal |
@@ -36,8 +38,10 @@ Lukas es una app de finanzas personales para Colombia que muestra **cuánto tien
 | RF-15 | La API debe registrar cada predicción con su versión de modelo | TEC-16 | S1 | ✅ |
 | RF-18 | El sistema debe leer extractos en PDF con texto usando un modelo de lenguaje local y devolver fecha, descripción y valor con la convención de signos de Lukas | HU-21 | S1+ | 🔄 |
 | RF-19 | Cada llamada al modelo de lenguaje debe quedar trazada con modelo, tokens, latencia, entrada y salida | TEC-17 | S1+ | ✅ |
-| RF-16 | El sistema debe permitir registrar tarjetas y créditos con tasa, cuota, fechas de corte y pago | HU-10, HU-11 | S2 | ⏳ |
-| RF-17 | El sistema debe comparar las estrategias avalancha y bola de nieve, con mes libre de deudas e intereses totales | HU-13, HU-14 | S2 | ⏳ |
+| RF-16 | El sistema debe permitir registrar tarjetas y créditos con tasa, cuota, fechas de corte y pago, y vincular una tarjeta a su cuenta | HU-10, HU-11 | S2 | ✅ |
+| RF-17 | El sistema debe comparar las estrategias avalancha y bola de nieve, con mes libre de deudas e intereses totales, frente a pagar solo mínimos | HU-13, HU-14 | S2 | ✅ |
+| RF-20 | El sistema debe calcular la deuda total, los intereses estimados del mes y alertar si una tasa supera la usura vigente | HU-12 | S2 | ✅ |
+| RF-21 | El cuadre debe incluir inversiones y créditos y mostrar el patrimonio neto | HU-15 | S2 | ✅ |
 
 ## 4. Requisitos no funcionales
 
@@ -53,7 +57,8 @@ Lukas es una app de finanzas personales para Colombia que muestra **cuánto tien
 | RNF-08 | Usabilidad | Una persona importa su primer extracto en menos de 5 minutos | Prueba con 5 usuarios en S3 | ⏳ |
 | RNF-09 | Privacidad | No se piden claves bancarias; borrado real de datos; política de datos conforme a la Ley 1581 de 2012 | Revisión en S5 | ⏳ |
 | RNF-10 | Seguridad | Autenticación y aislamiento de datos por usuario | Pruebas de acceso cruzado en S5 | ⏳ |
-| RNF-11 | Portabilidad | Corre en Windows, macOS y Linux con Python 3.12 o 3.13 | [instalacion.md](instalacion.md) | ✅ |
+| RNF-11 | Portabilidad | Corre en Windows, macOS y Linux con Python 3.12 o 3.13, y en Docker | [instalacion.md](instalacion.md), [despliegue.md](despliegue.md) | ✅ |
+| RNF-12 | Base de datos | SQLite en local o PostgreSQL con el mismo código (`DATABASE_URL`) | Pruebas de la base de datos en los dos motores (CI) | ✅ |
 
 ## 5. Especificación de la API
 
@@ -74,6 +79,11 @@ Base: `http://localhost:8000`. Documentación interactiva en `/docs` (OpenAPI).
 | GET | `/movimientos` | Filtros: `cuenta_id`, `categoria`, `desde`, `hasta`, `solo_revision`, `limite` | Lista |
 | PATCH | `/movimientos/{id}` | Corrige la categoría `{categoria}` | Movimiento actualizado |
 | GET | `/resumen` | Entradas y salidas por categoría; filtros `cuenta_id`, `mes` (AAAA-MM) | Lista |
+| GET | `/deudas` | Deudas con saldo efectivo, tasa mensual, interés del mes y alerta de usura | Lista |
+| POST | `/deudas` | Registra una tarjeta o crédito (`cuenta_id` opcional para vincular una tarjeta) | 201 con la deuda |
+| DELETE | `/deudas/{id}` | Elimina una deuda | 204 |
+| GET | `/deudas/resumen` | Deuda total, intereses del mes, cuotas mínimas y usura vigente | JSON |
+| POST | `/plan-pago` | `{pago_mensual}` → avalancha, bola de nieve y solo mínimos, con mes libre, intereses, orden de pago y saldo mes a mes | JSON; 422 si no alcanza para los mínimos |
 
 **Ejemplo**
 
@@ -139,3 +149,19 @@ El mapeo desde las categorías del dataset y la descripción de cada una están 
 - El conjunto colombiano lo escribió el equipo; mide cobertura y comportamiento, no es una muestra estadística de extractos reales.
 - Una sola persona desarrolla unas 15 horas por semana.
 - Lukas no es una entidad vigilada y no presta asesoría financiera.
+
+## 10. Especificación del plan de pago (Sprint 2)
+
+| Aspecto | Regla |
+|---|---|
+| Tasa mensual | (1 + E.A.)^(1/12) − 1, mes vencido |
+| Interés del mes | saldo × tasa mensual, sobre el saldo al inicio del mes |
+| Pago mínimo | La cuota mínima de cada deuda es fija (la que escribe la persona) |
+| Avalancha | Después de los mínimos, el dinero que sobra va a la deuda con mayor tasa |
+| Bola de nieve | El dinero que sobra va a la deuda con menor saldo |
+| Solo mínimos | Cada deuda recibe solo su cuota; al saldarse una, su cuota no pasa a las demás |
+| Cuota liberada | En avalancha y bola de nieve, al saldar una deuda su cuota se suma a las siguientes (el pago mensual total no cambia) |
+| Inicio | El primer pago es el mes siguiente al actual |
+| Límite | Si en 600 meses no se salda, el plan se reporta como "no alcanza" |
+| Usura | Se alerta si la tasa supera la usura de consumo y ordinario vigente (`configs/finanzas.yaml`, 28,34 % E.A. en noviembre de 2026); se debe actualizar cada mes |
+| Simplificación | Las tarjetas reales cobran intereses por compra y por día, y su pago mínimo baja con el saldo. El plan es una estimación para comparar estrategias, no una liquidación del banco |
