@@ -143,10 +143,10 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
   <div class="stats">
     <div class="stat"><div class="big">8,5 M</div><div class="lbl">personas en Colombia tienen al menos una tarjeta de crédito</div></div>
     <div class="stat"><div class="big debt">27,4&nbsp;%</div><div class="lbl">del ingreso de los hogares se va en cuotas de crédito</div></div>
-    <div class="stat"><div class="big">26,76&nbsp;%</div><div class="lbl">E.A. es la tasa de usura: las tarjetas cobran cerca de ese tope</div></div>
+    <div class="stat"><div class="big">28,34&nbsp;%</div><div class="lbl">E.A. es la tasa de usura: las tarjetas cobran cerca de ese tope</div></div>
   </div>
   <p class="quote">Cada banco muestra su cuota del mes. Nadie te muestra la deuda total, cuánto pagas de intereses ni <span class="mark">en qué orden pagar para salir antes</span>.</p>
-  <div class="foot"><span>Fuentes: Superfinanciera (2026), Banco de la República vía La República (2026), tasa de usura de abril de 2026</span><span>Lukas</span></div>
+  <div class="foot"><span>Fuentes: Superfinanciera (2026), Banco de la República vía La República (2026), tasa de usura de noviembre de 2026 (Superfinanciera, Resolución 1707)</span><span>Lukas</span></div>
 </section>
 
 <!-- 3 -->
@@ -188,11 +188,11 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
 <!-- 5 -->
 <section class="s">
   <div class="n">5</div>
-  <h2>Demo del Sprint 1</h2>
+  <h2>Demo: del extracto al plan</h2>
   <div class="demo">
     <div class="d"><div class="t">Paso 1</div><h3>Creo mi cuenta y subo el extracto</h3><p>24 movimientos de noviembre en CSV, con montos a la colombiana.</p></div>
     <div class="d"><div class="t">Paso 2</div><h3>Reglas y modelo categorizan</h3><p>21 salen por regla, 3 por el modelo y 1 queda por revisar.</p></div>
-    <div class="d"><div class="t">Paso 3</div><h3>Corrijo y veo mi cuadre</h3><p>La corrección queda como etiqueta para reentrenar.</p></div>
+    <div class="d"><div class="t">Paso 3</div><h3>Corrijo y veo mi plan de deudas</h3><p>Con 3 deudas y $&nbsp;1.070.000 al mes salgo en 16 meses, no en 28.</p></div>
   </div>
   <div class="csv">
     <div class="r h"><span>Fecha</span><span>Descripción del banco</span><span>Valor</span><span>Categoría</span><span>Fuente</span></div>
@@ -202,7 +202,7 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div class="r"><span>25/11/2026</span><span>GITHUB INC</span><span>− 16.000</span><span class="cat">Suscripciones</span><span class="src">Modelo · 0,98</span></div>
     <div class="r"><span>22/11/2026</span><span>GALERIA ALAMEDA PUESTO 23</span><span>− 42.000</span><span class="cat">Restaurantes</span><span class="rev">Modelo · 0,41 · revisar</span></div>
   </div>
-  <div class="foot"><span>Salida real del Sprint 1 con data/ejemplos/extracto_ahorros_noviembre.csv</span><span>Lukas</span></div>
+  <div class="foot"><span>Salida real de la app con data/ejemplos/ y las deudas de la demo en docs/instalacion.md</span><span>Lukas</span></div>
 </section>
 
 <!-- 6 -->
@@ -265,18 +265,18 @@ p { font-size: 34px; line-height: 1.32; font-weight: 400; max-width: 1350px; }
     <div>Backlog y plan de sprints<code>docs/backlog.md · docs/sprints.md</code></div>
     <div>Arquitectura<code>docs/arquitectura.md</code></div>
     <div>Requisitos y especificación<code>docs/requisitos.md</code></div>
-    <div>Instalación y uso<code>README.md · docs/instalacion.md</code></div>
+    <div>Instalación y Docker<code>docs/instalacion.md · docs/despliegue.md</code></div>
     <div>Pruebas<code>docs/pruebas.md · tests/</code></div>
     <div>BMC y Data Innovation Board<code>docs/negocio/</code></div>
     <div>Misión, visión, OKR y KPI<code>docs/negocio/estrategia.md</code></div>
     <div>Artículo (secciones iniciales)<code>docs/articulo/</code></div>
-    <div>Experimentos y modelos<code>MLflow · mlflow ui</code></div>
+    <div>Experimentos y LLMOps<code>MLflow · docs/llmops.md</code></div>
   </div>
   <div class="mv">
     <div><h3>Misión</h3><p>Que cada persona en Colombia sepa cuánto tiene y cuánto debe de verdad, y salga de deudas pagando menos intereses.</p></div>
     <div><h3>Lo que pido</h3><p>Personas con tarjeta de crédito que quieran probar Lukas y contarme cómo llevan hoy sus deudas.</p></div>
   </div>
-  <div class="foot"><span>Repositorio en GitHub: lukas</span><span>Lukas</span></div>
+  <div class="foot"><span>Repositorio: github.com/juanjo44/lukas-app-gestion</span><span>Lukas</span></div>
 </section>
 
 </body>
