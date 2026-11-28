@@ -6,17 +6,25 @@ Docs:    http://localhost:8000/docs
 
 from __future__ import annotations
 
+import hashlib
 import logging
+import os
 from contextlib import asynccontextmanager
 from datetime import date
 
+import mlflow
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from lukas import __version__
 from lukas.api import esquemas as e
-from lukas.config import nombres_categorias, sin_categoria
+from lukas.config import nombres_categorias, sin_categoria, tracking_uri
 from lukas.finanzas.db import Repositorio
-from lukas.finanzas.extractos import ErrorExtracto, leer_extracto
+from lukas.finanzas.extractos import ErrorExtracto, ResultadoLectura, leer_extracto
+from lukas.llm.extraccion import extraer_pdf
+from lukas.llm.ollama import ErrorOllama
+from lukas.llm.ollama import config as config_llm
+from lukas.llm.pdf import ErrorPDF
 from lukas.ml.categorizador import Categorizador, InfoModelo, cargar_modelo, uri_por_defecto
 from lukas.reglas import MotorReglas
 
@@ -32,6 +40,7 @@ class Estado:
         self.categorizador = Categorizador(modelo=None, reglas=self.reglas)
         self.info: InfoModelo | None = None
         self.error_modelo: str | None = None
+        self.cache_pdf: dict[str, ResultadoLectura] = {}
 
     def cargar_modelo(self) -> None:
         try:
@@ -154,19 +163,46 @@ def cuadre() -> dict:
 # Extractos --------------------------------------------------------------------
 
 
+def modelo_llm() -> str:
+    return os.getenv("LUKAS_LLM_MODELO") or config_llm()["modelo_por_defecto"]
+
+
+def _leer_pdf_con_llm(s: Estado, contenido: bytes) -> ResultadoLectura:
+    """Lee un PDF con el modelo local. Guarda el resultado para no repetir la llamada al guardar."""
+    clave = hashlib.sha256(contenido).hexdigest()
+    if clave in s.cache_pdf:
+        return s.cache_pdf[clave]
+    modelo = modelo_llm()
+    think = next((m.get("think") for m in config_llm()["modelos"] if m["nombre"] == modelo), None)
+    mlflow.set_tracking_uri(tracking_uri())
+    mlflow.set_experiment(config_llm()["mlflow"]["experimento_api"])
+    r = extraer_pdf(contenido, modelo, think=think)
+    lectura = ResultadoLectura(filas=r.filas, errores=r.errores, columnas={"lector": f"PDF leído con {modelo}"})
+    if len(s.cache_pdf) > 20:
+        s.cache_pdf.clear()
+    s.cache_pdf[clave] = lectura
+    return lectura
+
+
 @app.post("/cuentas/{cuenta_id}/extractos", response_model=e.RespuestaImportacion, tags=["extractos"])
 async def importar_extracto(
     cuenta_id: int,
-    archivo: UploadFile = File(..., description="CSV con fecha, descripción y valor"),
+    archivo: UploadFile = File(..., description="CSV con fecha, descripción y valor, o PDF con texto"),
     vista_previa: bool = Query(False, description="Solo leer y categorizar, sin guardar"),
 ) -> e.RespuestaImportacion:
     s = _estado()
     if not s.repo.obtener_cuenta(cuenta_id):
         raise HTTPException(404, f"No existe la cuenta {cuenta_id}")
+    contenido = await archivo.read()
     try:
-        lectura = leer_extracto(await archivo.read())
-    except ErrorExtracto as ex:
+        if contenido.startswith(b"%PDF"):
+            lectura = await run_in_threadpool(_leer_pdf_con_llm, s, contenido)
+        else:
+            lectura = leer_extracto(contenido)
+    except (ErrorExtracto, ErrorPDF) as ex:
         raise HTTPException(422, str(ex)) from ex
+    except ErrorOllama as ex:
+        raise HTTPException(503, f"Para leer PDF, Lukas necesita Ollama. {ex}") from ex
     if not lectura.filas:
         raise HTTPException(422, "Ninguna fila se pudo leer. " + " · ".join(lectura.errores[:5]))
 

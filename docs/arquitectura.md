@@ -43,6 +43,7 @@ flowchart TB
 
     hf["Hugging Face<br/>us-bank-transaction-categories-v2"]
     reglas["configs/reglas_co.yaml"]
+    ollama["Ollama (local, GPU)<br/>qwen3.5 · gemma3 · llama3.2"]
 
     ui -- "HTTP/JSON" --> api
     api --> cat
@@ -50,6 +51,8 @@ flowchart TB
     cat -- "1.º" --> reglas
     cat -- "2.º · carga al iniciar" --> reg
     hf --> train
+    api -- "PDF: texto por página" --> ollama
+    ollama -. "trazas de cada llamada" .-> mlf
     train -- "parámetros, métricas, artefactos" --> mlf
     train -- "registra si pasa la puerta" --> reg
     reg --- mlf
@@ -203,10 +206,11 @@ lukas/
 │   ├── texto.py        normalización compartida entre entrenamiento y API
 │   ├── reglas.py       motor de reglas
 │   ├── ml/             datos, modelos, evaluación, entrenamiento y categorizador
+│   ├── llm/            lectura de PDF con Ollama, evaluación y comparación de modelos
 │   ├── finanzas/       lectura de extractos y base de datos
 │   └── api/            FastAPI y esquemas
 ├── ui/                 interfaz Streamlit
-├── tests/              69 pruebas
+├── tests/              86 pruebas (con un Ollama simulado)
 ├── scripts/            análisis del conjunto colombiano
 └── docs/               backlog, sprints, arquitectura, requisitos, pruebas, negocio, artículo y pitch
 ```
@@ -223,6 +227,8 @@ lukas/
 | 6 | Sin claves bancarias: importación de extractos | Agregadores (Belvo, Prometeo), scraping | Confianza del usuario, costo cero y sin dependencia de terceros mientras se valida |
 | 7 | Correcciones guardadas como etiquetas | Encuesta aparte | El uso normal genera datos colombianos reales para reentrenar (S3) |
 | 8 | La API funciona sin modelo (solo reglas) | Fallar al iniciar | Disponibilidad: una falla del registro no tumba la app |
+| 9 | Leer PDF con modelos de lenguaje locales en Ollama | Bedrock u otra API en la nube; reglas por banco | Los extractos no salen del computador y no cuesta por uso. Se comparan tres modelos que caben en 6 GB de VRAM ([llmops.md](llmops.md)) |
+| 10 | Observabilidad de LLM con las trazas de MLflow | Langfuse | Un solo servidor para el modelo clásico y los LLM; Langfuse en local exige Postgres, ClickHouse, Redis y S3, y su nube recibiría datos bancarios |
 
 ## 9. Arquitectura objetivo (Sprint 4 y Beta)
 

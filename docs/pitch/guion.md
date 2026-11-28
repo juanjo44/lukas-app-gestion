@@ -49,7 +49,7 @@ Antes de empezar, deja abiertas tres pestañas: la app en **Importar extracto** 
 
 ## 6. Estado actual · 20 s
 
-> Según las reglas del curso, Lukas está entrando en alpha: ya funciona fuera de Jupyter, con API, app, 69 pruebas e integración continua. Los siguientes sprints son las deudas, los comercios colombianos con datos reales y el monitoreo, y en paralelo voy a validar con 15 entrevistas.
+> Según las reglas del curso, Lukas está entrando en alpha: ya funciona fuera de Jupyter, con API, app, 86 pruebas e integración continua. Y para los extractos en PDF comparé tres modelos locales con Ollama, trazados en MLflow, sin que los datos salgan del computador. Los siguientes sprints son las deudas, los comercios colombianos con datos reales y el monitoreo, y en paralelo voy a validar con 15 entrevistas.
 
 ## 7. Modelo de negocio · 15 s
 
@@ -68,6 +68,8 @@ Antes de empezar, deja abiertas tres pestañas: la app en **Importar extracto** 
 | ¿Por qué no conectarse directo a los bancos? | Exige convenios y agregadores pagos; con el decreto de finanzas abiertas eso llegará en unos años. Mientras tanto, el extracto funciona hoy y no pide claves. |
 | ¿Con qué datos entrenaron? | Un dataset público de Hugging Face: 68.000 descripciones sintéticas de extractos de EE. UU., licencia MIT. El Sprint 3 agrega extractos colombianos reales anonimizados y las correcciones de los usuarios. |
 | ¿Un F1 de 0,998 no es sobreajuste? | Es optimista porque los datos son sintéticos y salen de plantillas, por eso medimos aparte en descripciones colombianas: ahí el modelo solo da 36 %. Esa es la cifra que importa y la que vamos a subir. |
+| ¿Por qué MLflow y no Langfuse? | MLflow ya maneja el modelo clásico y ahora también traza LLM: un solo servidor para los dos mundos. Langfuse en local exige Postgres, ClickHouse y Redis, y en la nube recibiría datos bancarios. |
+| ¿Qué modelos usaron para extraer datos? | Tres modelos locales en Ollama que caben en una GPU de 6 GB: qwen3.5:4b, gemma3:4b y llama3.2:3b. Se comparan con F1 sobre 9 extractos PDF ficticios con 186 movimientos. |
 | ¿Por qué reglas si tienen un modelo? | Porque el modelo no conoce comercios colombianos. Las reglas son baratas, explicables y aciertan en todo lo que cubren; el modelo cubre la cola larga. |
 | ¿Qué pasa si el modelo se equivoca? | La persona corrige la categoría, esa corrección se guarda como etiqueta y el modelo se reentrena; solo reemplaza al actual si mejora la métrica. |
 | ¿En qué se diferencia de Bolsio o de la app del banco? | El banco ve solo sus productos. Bolsio se enfoca en el presupuesto. Lukas se enfoca en la deuda total y el orden para pagarla. |

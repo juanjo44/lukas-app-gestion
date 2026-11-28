@@ -10,6 +10,10 @@ matplotlib==3.11.2
 pyyaml==6.0.3
 requests==2.34.2
 
+# Extracción de PDF con modelos locales (Ollama)
+pdfplumber==0.11.10
+reportlab==5.0.1
+
 # API
 fastapi==0.165.0
 uvicorn[standard]==0.54.0

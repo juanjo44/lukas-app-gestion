@@ -37,7 +37,7 @@ Comprueba que todo quedó bien:
 pytest
 ```
 
-Deben pasar las 69 pruebas en unos 20 segundos.
+Deben pasar las 86 pruebas en unos 40 segundos.
 
 ## 3. Entrenar el categorizador
 
@@ -112,6 +112,10 @@ Abre <http://localhost:8501>.
 5. **Resumen:** mira el cuadre y en qué se fue la plata.
 6. En MLflow, muestra el run `final-lr_caracteres` y la versión con alias `@champion`.
 
+## 7.1 Leer extractos en PDF (opcional, requiere Ollama)
+
+Sigue [llmops.md](llmops.md#6-cómo-correrlo-en-tu-portátil): instala Ollama, descarga los tres modelos y corre `python -m lukas.llm.comparar`. Después puedes subir un PDF en **Importar extracto**.
+
 ## 8. Variables de entorno (opcionales)
 
 Copia `.env.example` y ajusta si lo necesitas:
@@ -123,6 +127,8 @@ Copia `.env.example` y ajusta si lo necesitas:
 | `LUKAS_MODELO_URI` | `models:/lukas-categorizador@champion` | Modelo que carga la API |
 | `LUKAS_API_URL` | `http://localhost:8000` | API que usa la interfaz |
 | `HF_TOKEN` | vacío | Token de Hugging Face (el dataset es público, no hace falta) |
+| `LUKAS_OLLAMA_URL` | `http://localhost:11434` | Dónde está Ollama |
+| `LUKAS_LLM_MODELO` | `qwen3.5:4b` | Modelo que lee los PDF en la app |
 
 ## 9. Comandos útiles
 

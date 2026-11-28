@@ -1,0 +1,177 @@
+{
+  "codigo": "C-03",
+  "plantilla": "C-tarjeta",
+  "periodo": "2026-10",
+  "movimientos": [
+    {
+      "fecha": "2026-09-17",
+      "descripcion": "PAGO TARJETA CREDITO VISA",
+      "valor": -566000
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "CABIFY",
+      "valor": -14000
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "MOVISTAR HOGAR",
+      "valor": -125600
+    },
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "ADMINISTRACION CONJUNTO RESIDENCIAL",
+      "valor": -236100
+    },
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "CUOTA DE MANEJO TARJETA",
+      "valor": -25400
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "TENNIS SA CHIPICHAPE",
+      "valor": -118000
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "COMISION RETIRO OTRA RED",
+      "valor": -7900
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "SOAT AXA COLPATRIA",
+      "valor": -507600
+    },
+    {
+      "fecha": "2026-09-23",
+      "descripcion": "CUOTA CREDITO VEHICULO",
+      "valor": -842000
+    },
+    {
+      "fecha": "2026-09-23",
+      "descripcion": "COMPRA POS CARULLA UNICENTRO",
+      "valor": -108100
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "FRISBY CALI",
+      "valor": -25300
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "FRUVER LA COSECHA",
+      "valor": -26600
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "PAGO ARRIENDO APTO 502",
+      "valor": -1112500
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "COMPRA POS CARULLA UNICENTRO",
+      "valor": -107900
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "OLIMPICA S A SAO 12",
+      "valor": -171400
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "COMPRA EN ARA LA FLORA",
+      "valor": -41100
+    },
+    {
+      "fecha": "2026-09-26",
+      "descripcion": "FLYPASS",
+      "valor": -21700
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "PAGO RECIBIDO GRACIAS",
+      "valor": 850000
+    },
+    {
+      "fecha": "2026-09-30",
+      "descripcion": "COSTO CHEQUERA",
+      "valor": -32400
+    },
+    {
+      "fecha": "2026-10-01",
+      "descripcion": "ENVIO BRE B LLAVE",
+      "valor": -91100
+    },
+    {
+      "fecha": "2026-10-01",
+      "descripcion": "PAGO TARJETA CREDITO VISA",
+      "valor": -986900
+    },
+    {
+      "fecha": "2026-10-03",
+      "descripcion": "TEMU.COM",
+      "valor": -46000
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "WINGO",
+      "valor": -160600
+    },
+    {
+      "fecha": "2026-10-04",
+      "descripcion": "SOAT AXA COLPATRIA",
+      "valor": -521600
+    },
+    {
+      "fecha": "2026-10-05",
+      "descripcion": "CRUZ VERDE CALI",
+      "valor": -49100
+    },
+    {
+      "fecha": "2026-10-05",
+      "descripcion": "OFFCORSS UNICENTRO",
+      "valor": -117700
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "ACUAVALLE SA ESP",
+      "valor": -51200
+    },
+    {
+      "fecha": "2026-10-07",
+      "descripcion": "ABONO CREDITO LIBRE INVERSION",
+      "valor": -545200
+    },
+    {
+      "fecha": "2026-10-10",
+      "descripcion": "PELUQUERIA ESTILOS",
+      "valor": -38700
+    },
+    {
+      "fecha": "2026-10-12",
+      "descripcion": "ADDI PAGO CUOTA",
+      "valor": -156800
+    },
+    {
+      "fecha": "2026-10-14",
+      "descripcion": "BOOKING.COM",
+      "valor": -516200
+    },
+    {
+      "fecha": "2026-10-14",
+      "descripcion": "SURTIFRUVER DE LA SABANA",
+      "valor": -39700
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "INTERESES CORRIENTES",
+      "valor": -135000
+    },
+    {
+      "fecha": "2026-10-15",
+      "descripcion": "CUOTA DE MANEJO",
+      "valor": -24900
+    }
+  ]
+}

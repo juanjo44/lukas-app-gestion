@@ -17,7 +17,8 @@ Proyecto del curso **Gestión de Proyecto en IA y Ciencia de Datos**, Maestría 
 | Desempeño en descripciones colombianas | Modelo solo 36,4 % · **híbrido 79,5 %** |
 | API FastAPI (categorizar, cuentas, extractos, movimientos, monitoreo) | ✅ 13 endpoints |
 | App Streamlit: cuentas, importar CSV con vista previa, corregir categorías, cuadre | ✅ |
-| Pruebas y CI | ✅ 69 pruebas, ruff, GitHub Actions |
+| Lectura de extractos en PDF con 3 modelos locales (Ollama) comparados y trazados en MLflow | ✅ código y conjunto de prueba; [resultados en tu GPU](docs/llmops.md#7-resultados) |
+| Pruebas y CI | ✅ 86 pruebas, ruff, GitHub Actions |
 
 Siguiente: **Sprint 2**, deudas y plan para salir de deudas. Ver el [plan por sprints](docs/sprints.md).
 
@@ -26,11 +27,12 @@ Siguiente: **Sprint 2**, deudas y plan para salir de deudas. Ver el [plan por sp
 ```bash
 python -m venv .venv && source .venv/bin/activate   # en Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pytest                                    # 69 pruebas
+pytest                                    # 86 pruebas
 python -m lukas.ml.entrenar               # entrena y registra el modelo en MLflow
 uvicorn lukas.api.main:app --reload       # API en http://localhost:8000/docs
 streamlit run ui/app.py                   # app en http://localhost:8501
 mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000   # experimentos
+python -m lukas.llm.comparar              # compara 3 modelos de Ollama leyendo PDF (requiere Ollama)
 ```
 
 Para probar, importa `data/ejemplos/extracto_ahorros_noviembre.csv`. Guía completa y demo de 2 minutos: [docs/instalacion.md](docs/instalacion.md).
@@ -61,7 +63,8 @@ El modelo se entrena con el dataset público [`DoDataThings/us-bank-transaction-
 | [Arquitectura](docs/arquitectura.md) | Contexto, contenedores, categorizador, ciclo MLOps, datos y decisiones |
 | [Requisitos y especificación](docs/requisitos.md) | Requisitos funcionales y no funcionales, API, formato de extractos y modelo |
 | [Instalación y uso](docs/instalacion.md) | Paso a paso, demo y problemas frecuentes |
-| [Plan y resultados de pruebas](docs/pruebas.md) | 69 pruebas, evaluación del modelo y del conjunto colombiano |
+| [Plan y resultados de pruebas](docs/pruebas.md) | 86 pruebas, evaluación del modelo y del conjunto colombiano |
+| [LLMOps](docs/llmops.md) | Lectura de PDF con tres modelos locales de Ollama, comparación y trazas en MLflow |
 | [Business Model Canvas](docs/negocio/bmc.md) | Modelo de negocio y números |
 | [Data Innovation Board](docs/negocio/data-innovation-board.md) | Usuario, necesidades, datos, idea de datos, riesgos y tablero |
 | [Misión, visión, OKR y KPI](docs/negocio/estrategia.md) | Estrategia y métricas |
@@ -73,7 +76,7 @@ El modelo se entrena con el dataset público [`DoDataThings/us-bank-transaction-
 ```
 configs/      categorías, reglas colombianas y configuración del entrenamiento
 data/         muestra versionada, conjunto colombiano y extractos de ejemplo
-lukas/        código: texto, reglas, ml/, finanzas/, api/
+lukas/        código: texto, reglas, ml/, llm/, finanzas/, api/
 ui/           app Streamlit
 tests/        pruebas automáticas
 scripts/      análisis del conjunto colombiano

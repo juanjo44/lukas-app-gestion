@@ -34,6 +34,8 @@ Lukas es una app de finanzas personales para Colombia que muestra **cuánto tien
 | RF-13 | El pipeline debe registrar el modelo solo si pasa la puerta de calidad y promoverlo a `@champion` solo si iguala o supera al modelo actual en el mismo conjunto de prueba | TEC-02 | S1 | ✅ |
 | RF-14 | La API debe poder recargar el modelo `@champion` sin reiniciarse | TEC-03 | S1 | ✅ |
 | RF-15 | La API debe registrar cada predicción con su versión de modelo | TEC-16 | S1 | ✅ |
+| RF-18 | El sistema debe leer extractos en PDF con texto usando un modelo de lenguaje local y devolver fecha, descripción y valor con la convención de signos de Lukas | HU-21 | S1+ | 🔄 |
+| RF-19 | Cada llamada al modelo de lenguaje debe quedar trazada con modelo, tokens, latencia, entrada y salida | TEC-17 | S1+ | ✅ |
 | RF-16 | El sistema debe permitir registrar tarjetas y créditos con tasa, cuota, fechas de corte y pago | HU-10, HU-11 | S2 | ⏳ |
 | RF-17 | El sistema debe comparar las estrategias avalancha y bola de nieve, con mes libre de deudas e intereses totales | HU-13, HU-14 | S2 | ⏳ |
 
@@ -68,7 +70,7 @@ Base: `http://localhost:8000`. Documentación interactiva en `/docs` (OpenAPI).
 | GET | `/cuentas` | Lista de cuentas con saldo actual | Lista |
 | POST | `/cuentas` | Crea una cuenta | 201 con la cuenta |
 | GET | `/cuadre` | Tienes, debes y neto | `{tienes, debes, neto}` |
-| POST | `/cuentas/{id}/extractos` | Lee, categoriza y (si `vista_previa=false`) guarda un CSV (multipart, campo `archivo`) | Columnas detectadas, errores, movimientos, filas nuevas y duplicadas |
+| POST | `/cuentas/{id}/extractos` | Lee, categoriza y (si `vista_previa=false`) guarda un CSV o un PDF (multipart, campo `archivo`). El PDF se lee con el modelo de Ollama configurado; responde 503 si Ollama no está disponible | Columnas detectadas (o el modelo que leyó el PDF), errores, movimientos, filas nuevas y duplicadas |
 | GET | `/movimientos` | Filtros: `cuenta_id`, `categoria`, `desde`, `hasta`, `solo_revision`, `limite` | Lista |
 | PATCH | `/movimientos/{id}` | Corrige la categoría `{categoria}` | Movimiento actualizado |
 | GET | `/resumen` | Entradas y salidas por categoría; filtros `cuenta_id`, `mes` (AAAA-MM) | Lista |

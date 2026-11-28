@@ -56,9 +56,9 @@ class ErrorApi(Exception):
     pass
 
 
-def api(metodo: str, ruta: str, **kwargs):
+def api(metodo: str, ruta: str, timeout: int = 60, **kwargs):
     try:
-        r = requests.request(metodo, f"{API}{ruta}", timeout=60, **kwargs)
+        r = requests.request(metodo, f"{API}{ruta}", timeout=timeout, **kwargs)
     except requests.ConnectionError as ex:
         raise ErrorApi(
             f"No pude conectarme con la API en {API}. Arráncala con `uvicorn lukas.api.main:app` y recarga la página."
@@ -203,25 +203,30 @@ def pagina_importar():
 
     cuenta = st.selectbox("Cuenta", lista, format_func=nombre_cuenta)
     archivo = st.file_uploader(
-        "Extracto en CSV",
-        type=["csv", "txt"],
-        help="Columnas: fecha, descripción y valor (o débito y crédito). Separador , o ;",
+        "Extracto en CSV o PDF",
+        type=["csv", "txt", "pdf"],
+        help="CSV: fecha, descripción y valor (o débito y crédito). PDF: se lee con un modelo local de Ollama.",
     )
     st.caption(
-        "Ejemplos para probar: `data/ejemplos/extracto_ahorros_noviembre.csv` y `extracto_tarjeta_noviembre.csv`."
+        "Ejemplos: `data/ejemplos/extracto_ahorros_noviembre.csv` y los PDF ficticios de "
+        "`data/evaluacion/extractos_pdf/`. Para leer PDF, Ollama debe estar abierto."
     )
     if not archivo:
         return
 
+    es_pdf = archivo.name.lower().endswith(".pdf")
+    tipo = "application/pdf" if es_pdf else "text/csv"
     clave = f"vista_{cuenta['id']}_{archivo.name}_{archivo.size}"
     if clave not in st.session_state:
         try:
-            st.session_state[clave] = api(
-                "POST",
-                f"/cuentas/{cuenta['id']}/extractos",
-                params={"vista_previa": True},
-                files={"archivo": (archivo.name, archivo.getvalue(), "text/csv")},
-            )
+            with st.spinner("Leyendo el PDF con el modelo local…" if es_pdf else "Leyendo el extracto…"):
+                st.session_state[clave] = api(
+                    "POST",
+                    f"/cuentas/{cuenta['id']}/extractos",
+                    params={"vista_previa": True},
+                    timeout=600,
+                    files={"archivo": (archivo.name, archivo.getvalue(), tipo)},
+                )
         except ErrorApi as ex:
             return mostrar_error(ex)
     vista = st.session_state[clave]
@@ -229,6 +234,8 @@ def pagina_importar():
     movs = pd.DataFrame(vista["movimientos"])
     por_revisar = int(movs["requiere_revision"].sum())
     por_regla = int((movs["fuente"] == "regla").sum())
+    if "lector" in vista["columnas"]:
+        st.caption(vista["columnas"]["lector"])
     a, b, c = st.columns(3)
     a.metric("Movimientos leídos", vista["filas_leidas"])
     b.metric("Categorizados por regla", f"{por_regla} de {len(movs)}")
@@ -257,7 +264,8 @@ def pagina_importar():
             r = api(
                 "POST",
                 f"/cuentas/{cuenta['id']}/extractos",
-                files={"archivo": (archivo.name, archivo.getvalue(), "text/csv")},
+                timeout=600,
+                files={"archivo": (archivo.name, archivo.getvalue(), tipo)},
             )
             st.success(f"Guardados {r['filas_nuevas']} movimientos nuevos. {r['duplicadas']} ya estaban.")
             if por_revisar:

@@ -1,0 +1,177 @@
+{
+  "codigo": "B-03",
+  "plantilla": "B-corriente",
+  "periodo": "2026-09",
+  "movimientos": [
+    {
+      "fecha": "2026-09-01",
+      "descripcion": "PEAJE CENCAR",
+      "valor": -12000
+    },
+    {
+      "fecha": "2026-09-01",
+      "descripcion": "SEGUROS BOLIVAR VIDA",
+      "valor": -66900
+    },
+    {
+      "fecha": "2026-09-01",
+      "descripcion": "CABIFY",
+      "valor": -28300
+    },
+    {
+      "fecha": "2026-09-03",
+      "descripcion": "EURO SUPERMERCADOS SAS",
+      "valor": -103800
+    },
+    {
+      "fecha": "2026-09-05",
+      "descripcion": "HONORARIOS CONSULTORIA",
+      "valor": 1955000
+    },
+    {
+      "fecha": "2026-09-08",
+      "descripcion": "ACADEMIA DE INGLES SMART",
+      "valor": -380700
+    },
+    {
+      "fecha": "2026-09-08",
+      "descripcion": "ACADEMIA DE INGLES SMART",
+      "valor": -328900
+    },
+    {
+      "fecha": "2026-09-09",
+      "descripcion": "BOOKING.COM",
+      "valor": -530400
+    },
+    {
+      "fecha": "2026-09-10",
+      "descripcion": "DROGAS LA ECONOMIA",
+      "valor": -16300
+    },
+    {
+      "fecha": "2026-09-10",
+      "descripcion": "SPINNING CENTER",
+      "valor": -93200
+    },
+    {
+      "fecha": "2026-09-11",
+      "descripcion": "SEGUROS BOLIVAR VIDA",
+      "valor": -111700
+    },
+    {
+      "fecha": "2026-09-13",
+      "descripcion": "PAGO LEASING VEHICULO",
+      "valor": -1462300
+    },
+    {
+      "fecha": "2026-09-13",
+      "descripcion": "ABONO PAGO PROVEEDORES EMPRESA SAS",
+      "valor": 1826900
+    },
+    {
+      "fecha": "2026-09-13",
+      "descripcion": "ENVIO BRE B LLAVE",
+      "valor": -56100
+    },
+    {
+      "fecha": "2026-09-15",
+      "descripcion": "LATAM AIRLINES COLOMBIA",
+      "valor": -495500
+    },
+    {
+      "fecha": "2026-09-16",
+      "descripcion": "PRICESMART CALI",
+      "valor": -255800
+    },
+    {
+      "fecha": "2026-09-16",
+      "descripcion": "BOOKING.COM",
+      "valor": -526900
+    },
+    {
+      "fecha": "2026-09-17",
+      "descripcion": "PRIMAX CALI SUR",
+      "valor": -97500
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "COMPRA POS CARULLA UNICENTRO",
+      "valor": -58400
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "MERCAMIO CIUDAD JARDIN",
+      "valor": -136300
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "LA PREVISORA SA COMPANIA",
+      "valor": -89300
+    },
+    {
+      "fecha": "2026-09-18",
+      "descripcion": "PAGO NOMINA ACME SAS",
+      "valor": 2724000
+    },
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "WOK PARQUE DEL PERRO",
+      "valor": -68000
+    },
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "COSTO CHEQUERA",
+      "valor": -35300
+    },
+    {
+      "fecha": "2026-09-19",
+      "descripcion": "VIX PREMIUM",
+      "valor": -24200
+    },
+    {
+      "fecha": "2026-09-20",
+      "descripcion": "ABONO NOMINA",
+      "valor": 3965200
+    },
+    {
+      "fecha": "2026-09-20",
+      "descripcion": "PARQUE DEL CAFE TAQUILLA",
+      "valor": -79900
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "AMAZON PRIME",
+      "valor": -21300
+    },
+    {
+      "fecha": "2026-09-22",
+      "descripcion": "GOOGLE *YOUTUBE PREMIUM",
+      "valor": -17500
+    },
+    {
+      "fecha": "2026-09-24",
+      "descripcion": "CABIFY",
+      "valor": -17000
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "PLATZI.COM",
+      "valor": -536800
+    },
+    {
+      "fecha": "2026-09-25",
+      "descripcion": "GITHUB INC",
+      "valor": -19500
+    },
+    {
+      "fecha": "2026-09-28",
+      "descripcion": "HOTEL DECAMERON",
+      "valor": -751700
+    },
+    {
+      "fecha": "2026-09-30",
+      "descripcion": "PAGO TARJETA CREDITO VISA",
+      "valor": -762600
+    }
+  ]
+}

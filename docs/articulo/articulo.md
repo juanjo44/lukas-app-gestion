@@ -130,20 +130,25 @@ El ciclo se implementa con MLflow 3.18, FastAPI y GitHub Actions:
 - **Promoción.** El modelo registrado recibe el alias `@champion` solo si iguala o supera al modelo actual evaluado en el mismo conjunto de prueba, lo que evita regresiones.
 - **Servicio.** La API carga `models:/lukas-categorizador@champion`, permite recargarlo sin reiniciar y sigue funcionando con reglas si el modelo no está disponible.
 - **Monitoreo.** Cada predicción se guarda con su categoría, confianza, fuente y versión del modelo; junto con las correcciones, permiten calcular la cobertura de reglas, la confianza media y la tasa de corrección, y en el Sprint 4 el drift mediante el índice de estabilidad poblacional.
-- **Integración continua.** Cada cambio ejecuta análisis de estilo, 69 pruebas automáticas (unitarias, de integración del pipeline y de la API) y un entrenamiento de humo.
+- **Integración continua.** Cada cambio ejecuta análisis de estilo, 86 pruebas automáticas (unitarias, de integración del pipeline y de la API) y un entrenamiento de humo.
 
-### 3.8 Consideraciones éticas y de privacidad
+### 3.8 Extracción de extractos en PDF con modelos de lenguaje locales
+
+Para los extractos que llegan en PDF se compara la capacidad de tres modelos de lenguaje abiertos y pequeños, ejecutados localmente con Ollama en una GPU de 6 GB, de extraer los movimientos: qwen3.5:4b, gemma3:4b y llama3.2:3b. El texto de cada página se obtiene con pdfplumber conservando la posición de las columnas, y el modelo debe devolver un JSON con fecha, descripción y valor, restringido por un esquema y validado con Pydantic, con un reintento si la respuesta no es válida. La evaluación usa nueve extractos ficticios de tres plantillas (cuenta de ahorros, cuenta corriente y tarjeta de crédito) con 186 movimientos etiquetados. Un movimiento es correcto si coinciden fecha, monto, signo y descripción (similitud de al menos 0,6); se reportan precisión, exhaustividad y F1, la proporción de extractos cuya suma cuadra, la validez del JSON y la latencia. Cada llamada se registra como traza en MLflow con sus tokens y su latencia.
+
+### 3.9 Consideraciones éticas y de privacidad
 
 Lukas no solicita credenciales bancarias. Las descripciones pueden contener nombres de personas en transferencias, por lo que antes de usar datos reales para entrenar se anonimizan y se aplica la Ley 1581 de 2012 de protección de datos personales, con consentimiento explícito y borrado real. La aplicación informa y calcula, pero no recomienda productos financieros. El conjunto de evaluación colombiano real incluirá personas de varios bancos y ciudades para reducir sesgos.
 
-### 3.9 Hipótesis
+### 3.10 Hipótesis
 
 - **H1.** Un clasificador lineal sobre TF-IDF alcanza un F1 macro ≥ 0,85 en el conjunto público.
 - **H2.** Ese modelo pierde buena parte de su desempeño en descripciones colombianas por cambio de dominio.
 - **H3.** Un sistema híbrido con reglas locales recupera la mayor parte de esa pérdida.
 - **H4.** Reentrenar con las correcciones de los usuarios mejora el desempeño en Colombia sin deteriorar el desempeño en el conjunto público (Sprint 3).
+- **H5.** Un modelo de lenguaje local de 4B parámetros o menos extrae los movimientos de un extracto en PDF con F1 ≥ 0,90, lo que permite leer PDF sin enviar datos a servicios externos.
 
-Los resultados preliminares del primer sprint apoyan H1 (F1 macro de 0,9985), H2 (36,4 % de exactitud del modelo solo) y H3 (79,5 % con el sistema híbrido). H4 se evaluará con datos reales.
+Los resultados preliminares del primer sprint apoyan H1 (F1 macro de 0,9985), H2 (36,4 % de exactitud del modelo solo) y H3 (79,5 % con el sistema híbrido). H4 se evaluará con datos reales y H5 con la comparación de los tres modelos.
 
 ---
 
